@@ -7,6 +7,7 @@ import {
 } from '@playwright/test';
 import { isolateContext } from './browser-setup.ts';
 import { InlayApp } from './inlay-app.ts';
+import { watchKnownDifferences } from './known-differences.ts';
 import { LANDSCAPE } from './photos.ts';
 import { startAppServer } from './server.ts';
 import { targetFor, type Role } from './targets.ts';
@@ -71,6 +72,7 @@ async function openInlay(
 
 interface TestFixtures {
   openApp: (role?: Role, options?: OpenOptions) => Promise<InlayApp>;
+  knownDifferences: void;
 }
 
 interface WorkerFixtures {
@@ -106,6 +108,15 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       await use();
     },
     { scope: 'worker', auto: true },
+  ],
+  knownDifferences: [
+    // oxlint-disable-next-line no-empty-pattern
+    async ({}, use) => {
+      const check = watchKnownDifferences();
+      await use();
+      check();
+    },
+    { auto: true },
   ],
   openApp: async ({ browser, serverOrigin }, use) => {
     const opened: OpenedApp[] = [];

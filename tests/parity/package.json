@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "fetch-cdn": "node scripts/fetch-cdn.ts",
-    "install-browsers": "PLAYWRIGHT_BROWSERS_PATH=\"$PWD/browsers\" playwright install chromium firefox webkit",
+    "install-browsers": "PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$PWD/browsers}\" playwright install chromium firefox webkit",
     "test": "node scripts/fetch-cdn.ts && playwright test",
     "test:repeat": "node scripts/repeat-suite.ts",
     "test:mutations": "node scripts/mutation-check.ts",

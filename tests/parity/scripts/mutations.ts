@@ -180,4 +180,80 @@ export const mutations: Mutation[] = [
       ],
     ],
   },
+  {
+    id: 'hover-menu',
+    area: 'hover',
+    change: 'menu items have no hover color',
+    replacements: [['.menu button:hover{background:var(--s2)}', '']],
+  },
+  {
+    id: 'hover-value',
+    area: 'hover',
+    change: 'the ruler value has no hover color',
+    replacements: [['.ruler .bub:hover{background:var(--s2)}', '']],
+  },
+  {
+    id: 'transition-toast',
+    area: 'motion',
+    change: 'the Toast appears with no motion',
+    replacements: [
+      [
+        'transform:translate(-50%,-8px);transition:opacity .2s var(--e),transform .2s var(--e)}\n.fileIn',
+        'transform:translate(-50%,-8px);transition:none}\n.fileIn',
+      ],
+    ],
+  },
+  {
+    id: 'sheet-switch-slide',
+    area: 'motion',
+    change: 'no slide when the user goes to another Sheet',
+    replacements: [
+      [
+        'if(!RM.matches) paper.animate([{opacity:.3',
+        'if(false) paper.animate([{opacity:.3',
+      ],
+    ],
+  },
+  {
+    id: 'ruler-name',
+    area: 'roles and names',
+    change: 'the ruler has no name for screen readers',
+    replacements: [
+      [
+        'tabindex="0" aria-label="${cfg.name}" aria-valuemin',
+        'tabindex="0" aria-valuemin',
+      ],
+    ],
+  },
+  {
+    id: 'ruler-value-text',
+    area: 'roles and names',
+    change: 'the ruler does not say its value with the unit',
+    replacements: [["this.el.setAttribute('aria-valuetext',c.fmt(v)); ", '']],
+  },
+  {
+    id: 'store-blob',
+    area: 'storage',
+    change: 'photos are stored as Blob, which iOS loses',
+    replacements: [
+      ['{w:rec.w,h:rec.h,buf,type:', '{w:rec.w,h:rec.h,blob:rec.blob,type:'],
+    ],
+  },
+  {
+    id: 'stored-size-exact',
+    area: 'photos',
+    change: 'the stored size is the real one, not the one from the thumbnail',
+    replacements: [
+      [
+        'c.width=c.height=1; return {w:Math.round(t.width/ts),h:Math.round(t.height/ts),',
+        'const rw=c.width,rh=c.height; c.width=c.height=1; return {w:rw,h:rh,',
+      ],
+    ],
+  },
+  {
+    id: 'max-side',
+    area: 'photos',
+    change: 'photos are shrunk to 2000 pixels, not 3000',
+    replacements: [['MAXPX=3000', 'MAXPX=2000']],
+  },
 ];

@@ -7,18 +7,31 @@ import {
 } from '../harness/flows.ts';
 import { expectSamePixels } from '../harness/images.ts';
 import type { InlayApp } from '../harness/inlay-app.ts';
+import { expectParity } from '../harness/known-differences.ts';
 import { AppPair } from '../harness/pair.ts';
-import { FOUR_PHOTOS, LANDSCAPE } from '../harness/photos.ts';
+import {
+  FOUR_PHOTOS,
+  LANDSCAPE,
+  oddRatioPhoto,
+  oversizedPhoto,
+} from '../harness/photos.ts';
+import {
+  numberTheIds,
+  storageShape,
+  storedPhotoCount,
+  withoutRandomValues,
+} from '../harness/storage-shape.ts';
 import { dumpStorage, seedStorage } from '../harness/storage.ts';
 import { targetFor } from '../harness/targets.ts';
 import {
+  chooseTemplateAction,
   exportTemplates,
   importTemplates,
   openTemplates,
   saveTemplate,
   useTemplate,
 } from '../harness/templates.ts';
-import { expect, test } from '../harness/test.ts';
+import { expect, PHONE, test } from '../harness/test.ts';
 
 test.describe('reference and candidate export the same @cross-browser', () => {
   test('all 15 layouts with every cell filled', async ({
@@ -178,56 +191,159 @@ test.describe('reference and candidate export the same @cross-browser', () => {
     };
     const reference = await sheets(pair.reference);
     const candidate = await sheets(pair.candidate);
-    expect
-      .soft(candidate.color.equals(reference.color), 'color test sheet bytes')
-      .toBe(true);
-    expect
-      .soft(candidate.edge.equals(reference.edge), 'edge test sheet bytes')
-      .toBe(true);
-  });
-});
-
-test.describe('data moves from the reference to the candidate', () => {
-  test('a saved project and its photos', async ({
-    openApp,
-    serverOrigin,
-  }, testInfo) => {
-    const reference = await openApp('reference');
-    await editHeavily(reference);
-    await reference.waitUntilSaved();
-    const snapshot = await dumpStorage(reference.page);
-    const { url } = targetFor('candidate', serverOrigin);
-    const candidate = await openApp('candidate', {
-      prepare: (page) => seedStorage(page, url, snapshot),
-    });
-    expect(await candidate.project()).toEqual(await reference.project());
-    await expectSamePixels(
-      testInfo,
-      'moved-project',
-      await reference.exportImage(),
-      await candidate.exportImage(),
+    expectParity(
+      'bytes',
+      'color test sheet',
+      candidate.color.equals(reference.color),
+      true,
+    );
+    expectParity(
+      'bytes',
+      'edge test sheet',
+      candidate.edge.equals(reference.edge),
+      true,
     );
   });
 
-  test('a template file', async ({ openApp }, testInfo) => {
+  test('photos over the size limit and of an odd ratio', async ({
+    openApp,
+  }, testInfo) => {
     const pair = await AppPair.open(openApp, testInfo);
-    await editHeavily(pair.reference);
-    await openTemplates(pair.reference);
-    await saveTemplate(pair.reference, 'Carried');
-    const file = await exportTemplates(pair.reference);
-    await pair.reference.closeDialog('Templates');
-    await openTemplates(pair.candidate);
-    await importTemplates(pair.candidate, file.bytes);
-    await expect(pair.candidate.toast()).toHaveText('Imported 1 template');
-    await pair.candidate.closeDialog('Templates');
-    // Both apps now use the template on the same four photos.
-    await pair.candidate.addPhotos(FOUR_PHOTOS);
-    await pair.reference.chooseMenuItem('Add sheet');
-    await pair.reference.addPhotos(FOUR_PHOTOS);
+    const files = [oversizedPhoto(), oddRatioPhoto()];
     await pair.both(async (app) => {
-      await openTemplates(app);
-      await useTemplate(app, 'Carried');
+      await app.chooseLayout('Stacked');
+      await app.addPhotos(files);
+      await app.waitUntilSaved();
+      await expect.poll(() => storedPhotoCount(app.page)).toBe(files.length);
     });
-    await pair.expectSameExport('template');
+    const sizes = async (app: InlayApp) =>
+      (await app.read('readPhotos')).sort((first, second) =>
+        first.fileName.localeCompare(second.fileName),
+      );
+    expectParity(
+      'state',
+      'photo sizes',
+      await sizes(pair.candidate),
+      await sizes(pair.reference),
+    );
+    expectParity(
+      'storage',
+      'stored photos',
+      await storageShape(pair.candidate.page),
+      await storageShape(pair.reference.page),
+    );
+    await pair.expectSameExport('large and odd', { doubleSize: true });
+  });
+
+  test('the same edits leave the same storage and template file', async ({
+    openApp,
+  }, testInfo) => {
+    const pair = await AppPair.open(openApp, testInfo);
+    const edit = async (app: InlayApp) => {
+      await editHeavily(app);
+      await app.chooseMenuItem('Add sheet');
+      await app.addPhotos([LANDSCAPE]);
+      await openTemplates(app);
+      await saveTemplate(app, 'Mine');
+      await chooseTemplateAction(
+        app,
+        'A4 contact sheet',
+        'Update from this sheet',
+      );
+      const file = await exportTemplates(app);
+      await app.closeDialog('Templates');
+      await app.setBorderless(true);
+      const dialog = await app.openExport();
+      await app.button(/^Edge allowance/, dialog).click();
+      await app.button('Save', app.dialog('Edge allowance')).click();
+      await app.closeDialog('Export');
+      // Only a narrow screen can hide the tools, and that is stored too.
+      await app.page.setViewportSize(PHONE);
+      await app.button('Hide tools').click();
+      await app.waitUntilSaved();
+      await expect.poll(() => storedPhotoCount(app.page)).toBe(5);
+      const templates = JSON.parse(file.bytes.toString()) as { id?: string }[];
+      return {
+        fileName: file.fileName,
+        templates: withoutRandomValues(
+          templates,
+          // The built-in templates keep their ids.
+          numberTheIds(
+            templates.map((t) => (t.id?.startsWith('t') ? t.id : null)),
+          ),
+        ),
+      };
+    };
+    const reference = await edit(pair.reference);
+    const candidate = await edit(pair.candidate);
+    expectParity('storage', 'template file', candidate, reference);
+    expectParity(
+      'storage',
+      'everything stored',
+      await storageShape(pair.candidate.page),
+      await storageShape(pair.reference.page),
+    );
   });
 });
+
+// Each way: the new app reads what the old one wrote, and the old one reads what the new one writes.
+for (const [from, to] of [
+  ['reference', 'candidate'],
+  ['candidate', 'reference'],
+] as const)
+  test.describe(`data moves from the ${from} to the ${to}`, () => {
+    test(`a saved project and its photos, ${from} to ${to}`, async ({
+      openApp,
+      serverOrigin,
+    }, testInfo) => {
+      const source = await openApp(from);
+      await editHeavily(source);
+      await source.waitUntilSaved();
+      await expect.poll(() => storedPhotoCount(source.page)).toBe(4);
+      const snapshot = await dumpStorage(source.page);
+      const { url } = targetFor(to, serverOrigin);
+      const target = await openApp(to, {
+        prepare: (page) => seedStorage(page, url, snapshot),
+      });
+      expectParity(
+        'state',
+        'moved project',
+        await target.project(),
+        await source.project(),
+      );
+      await expectSamePixels(
+        testInfo,
+        'moved-project',
+        await source.exportImage(),
+        await target.exportImage(),
+      );
+    });
+
+    test(`a template file, ${from} to ${to}`, async ({ openApp }, testInfo) => {
+      const source = await openApp(from);
+      const target = await openApp(to);
+      await editHeavily(source);
+      await openTemplates(source);
+      await saveTemplate(source, 'Carried');
+      const file = await exportTemplates(source);
+      await source.closeDialog('Templates');
+      await openTemplates(target);
+      await importTemplates(target, file.bytes);
+      await expect(target.toast()).toHaveText('Imported 1 template');
+      await target.closeDialog('Templates');
+      // Both apps now use the template on the same four photos.
+      await target.addPhotos(FOUR_PHOTOS);
+      await source.chooseMenuItem('Add sheet');
+      await source.addPhotos(FOUR_PHOTOS);
+      for (const app of [source, target]) {
+        await openTemplates(app);
+        await useTemplate(app, 'Carried');
+      }
+      await expectSamePixels(
+        testInfo,
+        'template',
+        await source.exportImage(),
+        await target.exportImage(),
+      );
+    });
+  });

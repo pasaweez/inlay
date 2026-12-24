@@ -42,8 +42,6 @@ function installOldHook(paperSizeIds: Record<string, string>) {
         (image: any) =>
           image.status !== 'ready' || (image.timg && !image.timg.complete),
       ),
-    isShowingToastOrProgress: () =>
-      Boolean(document.querySelector('.toast.on, .chip.on')),
     hasUnsavedChanges: async () => {
       const { sheets, cur, style, adj } = old().P;
       const saved = await stored();
@@ -70,6 +68,7 @@ function installOldHook(paperSizeIds: Record<string, string>) {
           layoutId: sheet.layoutId,
           cells: sheet.cells.map((cell: any) => ({
             photoNumber: numberOf(cell.img),
+            photoFileName: old().images.get(cell.img)?.name ?? null,
             offsetXCellFraction: cell.ox,
             offsetYCellFraction: cell.oy,
             zoomRatio: cell.s,

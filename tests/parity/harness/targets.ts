@@ -1,4 +1,5 @@
 import type { AppAdapter } from './app-adapter.ts';
+import { candidateMode } from './candidate-mode.ts';
 import { newAdapter } from './new/new-adapter.ts';
 import { oldAdapter } from './old/old-adapter.ts';
 
@@ -9,11 +10,10 @@ export interface Target {
   url: string;
 }
 
-/** The reference is always the old app. The candidate is the new app when INLAY_NEW_URL is set. */
+/** The reference is always the old app. INLAY_CANDIDATE says which app the candidate is. */
 export function targetFor(role: Role, serverOrigin: string): Target {
-  const newUrl = process.env.INLAY_NEW_URL;
-  if (role === 'candidate' && newUrl) {
-    const url = new URL(newUrl);
+  if (role === 'candidate' && candidateMode() === 'new') {
+    const url = new URL(process.env.INLAY_NEW_URL!);
     url.searchParams.set('test', '');
     return { adapter: newAdapter, url: url.href };
   }

@@ -8,6 +8,8 @@ export type PaperSizeId =
 export interface CellState {
   /** Photos are numbered in the order they appear, because the real ids are random. */
   photoNumber: number | null;
+  /** The number alone would not show two photos in each other's cells. */
+  photoFileName: string | null;
   offsetXCellFraction: number;
   offsetYCellFraction: number;
   zoomRatio: number;
@@ -74,8 +76,6 @@ export interface TestHook {
   isReady(): boolean;
   /** Photos are still loading. */
   isBusy(): boolean;
-  /** A toast or a progress chip is on the screen. */
-  isShowingToastOrProgress(): boolean;
   /** A change is not yet in storage. */
   hasUnsavedChanges(): Promise<boolean>;
   readProject(): ProjectState;

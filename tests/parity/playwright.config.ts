@@ -1,14 +1,21 @@
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
+import { candidateMode } from './harness/candidate-mode.ts';
 
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= join(import.meta.dirname, 'browsers');
 
-// Firefox on macOS cannot create a profile folder in every home folder.
+const mode = candidateMode();
+
+// Firefox on macOS cannot create a profile folder in every home folder, and does not start when this one
+// is missing.
+const browserHome = join(import.meta.dirname, 'browser-home');
+if (process.platform === 'darwin') mkdirSync(browserHome, { recursive: true });
 const firefoxEnvironment =
   process.platform === 'darwin'
     ? {
         ...(process.env as Record<string, string>),
-        CFFIXED_USER_HOME: join(import.meta.dirname, 'browser-home'),
+        CFFIXED_USER_HOME: browserHome,
       }
     : undefined;
 
@@ -20,9 +27,17 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   timeout: 180_000,
   expect: { timeout: 10_000 },
+  tag: `@candidate-${mode}`,
   reporter: [
     ['list'],
-    ['html', { open: 'never', outputFolder: 'playwright-report' }],
+    [
+      'html',
+      {
+        open: 'never',
+        outputFolder: 'playwright-report',
+        title: `Inlay parity, candidate: ${mode} app`,
+      },
+    ],
   ],
   use: { actionTimeout: 20_000 },
   projects: [

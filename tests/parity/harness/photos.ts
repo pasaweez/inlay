@@ -44,7 +44,7 @@ export function syntheticPhoto(
   return { name, mimeType: 'image/png', buffer: PNG.sync.write(image) };
 }
 
-// Sizes that the old app stores unchanged. Other ratios hit a known bug.
+// Sizes that the old app stores unchanged.
 export const LANDSCAPE = syntheticPhoto('landscape.png', 1500, 1000);
 export const PORTRAIT = syntheticPhoto('portrait.png', 1000, 1500);
 export const SQUARE = syntheticPhoto('square.png', 1200, 1200);
@@ -54,6 +54,11 @@ export const SECOND_LANDSCAPE = syntheticPhoto(
   800,
 );
 export const FOUR_PHOTOS = [LANDSCAPE, PORTRAIT, SQUARE, SECOND_LANDSCAPE];
+// Larger than the 3000 pixels that a stored photo may have, and a ratio whose stored size is a pixel off.
+// Made on demand, because they are slow to paint.
+export const oversizedPhoto = () => syntheticPhoto('large.png', 4000, 2667);
+export const oddRatioPhoto = () => syntheticPhoto('odd.png', 1200, 901);
+
 export const NOT_AN_IMAGE: PhotoFile = {
   name: 'corrupt.jpg',
   mimeType: 'image/jpeg',

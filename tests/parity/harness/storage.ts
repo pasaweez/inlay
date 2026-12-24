@@ -31,11 +31,22 @@ export function dumpStorage(page: Page): Promise<StorageSnapshot> {
       ),
       images: {},
     };
-    for (const [index, key] of keys.entries()) {
-      const { buf, ...rest } = records[index] as { buf: ArrayBuffer };
+    const base64 = (bytes: ArrayBuffer) => {
       let text = '';
-      for (const byte of new Uint8Array(buf)) text += String.fromCharCode(byte);
-      snapshot.images[key as string] = { ...rest, bufferBase64: btoa(text) };
+      for (const byte of new Uint8Array(bytes))
+        text += String.fromCharCode(byte);
+      return btoa(text);
+    };
+    for (const [index, key] of keys.entries()) {
+      const { buf, blob, ...rest } = records[index] as {
+        buf?: ArrayBuffer;
+        blob?: Blob;
+      };
+      snapshot.images[key as string] = {
+        ...rest,
+        ...(buf ? { bufferBase64: base64(buf) } : {}),
+        ...(blob ? { blobBase64: base64(await blob.arrayBuffer()) } : {}),
+      };
     }
     database.close();
     return snapshot;

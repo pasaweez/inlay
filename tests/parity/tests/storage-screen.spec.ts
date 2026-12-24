@@ -152,6 +152,6 @@ test.describe('screen sizes', () => {
     await app.finishCellEditing();
     await app.waitForNoMessage();
     await app.clickCell(0);
-    expect(await app.read('isShowingToastOrProgress')).toBe(false);
+    expect(await app.isShowingMessage()).toBe(false);
   });
 });

@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
-import { expect, type TestInfo } from '@playwright/test';
+import type { TestInfo } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { expectParity } from './known-differences.ts';
 
 export const decodePng = (bytes: Buffer) => PNG.sync.read(bytes);
 
@@ -64,7 +65,7 @@ export async function expectSamePixels(
   const summary = sameSize
     ? `${difference!.changedPixels} changed pixels`
     : `size ${first.width}x${first.height} against ${second.width}x${second.height}`;
-  expect.soft(summary, `pixels of ${name}`).toBe('0 changed pixels');
+  expectParity('pixels', name, summary, '0 changed pixels');
 }
 
 /** Pixel size from the frame header, and density from the JFIF header. */

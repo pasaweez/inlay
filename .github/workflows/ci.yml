@@ -33,7 +33,18 @@ jobs:
 
   parity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
+    # The image has the browsers and their system libraries. Installing them took half of the job.
+    # Its tag is the version of @playwright/test in tests/parity, and both change together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      # Chromium runs out of shared memory with the default of Docker.
+      options: --ipc=host
+    env:
+      # Firefox does not start when HOME belongs to another user, and the job runs as root.
+      HOME: /root
+      INLAY_CANDIDATE: old
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,7 +55,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @inlay/parity run install-browsers --with-deps
       - run: pnpm test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

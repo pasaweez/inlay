@@ -1,5 +1,6 @@
 import { expect, type TestInfo } from '@playwright/test';
 import { expectSamePixels } from './images.ts';
+import { expectParity } from './known-differences.ts';
 import type { ExportChoice, InlayApp } from './inlay-app.ts';
 import type { OpenOptions } from './test.ts';
 import type { Role } from './targets.ts';
@@ -30,18 +31,19 @@ export class AppPair {
   }
 
   async expectSameProject(label: string) {
-    expect
-      .soft(await this.candidate.project(), `project state: ${label}`)
-      .toEqual(await this.reference.project());
+    expectParity(
+      'state',
+      label,
+      await this.candidate.project(),
+      await this.reference.project(),
+    );
   }
 
   async expectSameExport(label: string, choice?: ExportChoice) {
     const reference = await this.reference.exportImage(choice);
     const candidate = await this.candidate.exportImage(choice);
     if (choice?.format === 'JPG')
-      expect
-        .soft(candidate.equals(reference), `JPG bytes: ${label}`)
-        .toBe(true);
+      expectParity('bytes', label, candidate.equals(reference), true);
     else await expectSamePixels(this.testInfo, label, reference, candidate);
   }
 

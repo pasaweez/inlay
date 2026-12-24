@@ -1,4 +1,6 @@
 import { FOUR_PHOTOS } from '../harness/photos.ts';
+import type { InlayApp } from '../harness/inlay-app.ts';
+import { expectParity } from '../harness/known-differences.ts';
 import { AppPair } from '../harness/pair.ts';
 import { screenWalk, scrollEverythingToTheEnd } from '../harness/screens.ts';
 import {
@@ -63,10 +65,14 @@ for (const [device, viewport] of [
         await app.chooseTool('Tint');
         await app.pressOnSlider('Shift+ArrowLeft', 2);
       });
-      await compare('held-original', async (app) => {
-        await app.button('Hold to see the original').hover();
-        await app.page.mouse.down();
-      });
+      await compare(
+        'held-original',
+        async (app) => {
+          await app.button('Hold to see the original').hover();
+          await app.page.mouse.down();
+        },
+        { hover: false },
+      );
       await pair.both((app) => app.page.mouse.up());
       await compare('photos-tab', (app) => app.openTab('Photos'));
 
@@ -108,9 +114,11 @@ for (const [device, viewport] of [
           await app.button('Sheet 1', app.dialog('Sheets')).click();
           await app.chooseMenuItem('Clear sheet');
         },
-        { keepMessage: true },
+        {
+          keepMessage: true,
+          after: (app) => app.button('Undo', app.toast()).click(),
+        },
       );
-      await pair.both((app) => app.button('Undo', app.toast()).click());
 
       await compare('export', (app) => app.openExport());
       await compare('export-end', scrollEverythingToTheEnd);
@@ -169,3 +177,73 @@ for (const [device, viewport] of [
           app.button('Hide tools').click(),
         );
     });
+
+// Layout leaves tiny rests in the numbers, such as 1.5e-05 px, which differ from one load to the next.
+// Gives the reference's text back for both when only such rests differ.
+function sameWithinLayoutNoise(
+  candidate: string,
+  reference: string,
+): [candidate: string, reference: string] {
+  const number = /-?\d+(\.\d+)?(e-?\d+)?/g;
+  const numbers = (text: string) => (text.match(number) ?? []).map(Number);
+  const rest = numbers(reference);
+  const same =
+    candidate.replace(number, '#') === reference.replace(number, '#') &&
+    numbers(candidate).every(
+      (value, index) => Math.abs(value - rest[index]) < 0.001,
+    );
+  return [same ? reference : candidate, reference];
+}
+
+// Motion that a script starts has no computed style, so record the calls instead. No timing is needed.
+function recordAnimations() {
+  const calls: unknown[] = [];
+  Object.assign(window, { parityAnimations: calls });
+  // oxlint-disable-next-line typescript/unbound-method -- called with .call below
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (keyframes, options) {
+    const animation = animate.call(this, keyframes, options);
+    const effect = animation.effect as KeyframeEffect;
+    calls.push({
+      keyframes: effect.getKeyframes(),
+      timing: effect.getTiming(),
+    });
+    return animation;
+  };
+}
+
+test('scripts move the same things', async ({ openApp }, testInfo) => {
+  const pair = await AppPair.open(openApp, testInfo, {
+    viewport: PHONE,
+    motion: 'no-preference',
+    prepare: (page) => page.addInitScript(recordAnimations),
+  });
+  await pair.both((app) => app.addPhotos(FOUR_PHOTOS));
+  const steps: [string, (app: InlayApp) => Promise<unknown>][] = [
+    ['another tab', (app) => app.openTab('Frame')],
+    ['another paper', (app) => app.choosePaper('5×7 in', 'Landscape')],
+    ['a new sheet', (app) => app.chooseMenuItem('Add sheet')],
+    ['the sheet before', (app) => app.clickSheetButton('Sheet 1 of 2')],
+    ['tools hidden', (app) => app.button('Hide tools').click()],
+  ];
+  const take = (app: InlayApp) =>
+    app.page.evaluate(() =>
+      JSON.stringify(
+        (
+          window as unknown as { parityAnimations: unknown[] }
+        ).parityAnimations.splice(0),
+      ),
+    );
+  await pair.both(take);
+  for (const [name, step] of steps) {
+    const calls: string[] = [];
+    for (const app of [pair.reference, pair.candidate]) {
+      await step(app);
+      await app.waitForQuietPage();
+      await app.settleEdit();
+      calls.push(await take(app));
+    }
+    expect(calls[0], `the old app animates: ${name}`).not.toBe('[]');
+    expectParity('motion', name, ...sameWithinLayoutNoise(calls[1], calls[0]));
+  }
+});

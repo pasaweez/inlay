@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import {
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -13,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { PARITY_ROOT } from '../harness/cdn.ts';
-import { mutations, type Mutation } from './mutations.ts';
+import type { Mutation } from './mutations.ts';
 
 interface Report {
   suites?: Suite[];
@@ -29,6 +30,17 @@ interface Suite {
 }
 
 const original = readFileSync(join(PARITY_ROOT, '../../index.html'), 'utf8');
+
+// Every `mutations*.ts` here, so each part of the suite keeps its own list.
+const mutations: Mutation[] = [];
+for (const file of readdirSync(import.meta.dirname).sort())
+  if (/^mutations.*\.ts$/.test(file)) {
+    const list = (await import(`./${file}`)) as { mutations: Mutation[] };
+    mutations.push(...list.mutations);
+  }
+const ids = mutations.map((mutation) => mutation.id);
+const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+if (repeated.length) throw new Error(`Repeated ids: ${repeated.join(', ')}`);
 
 function apply({ id, replacements }: Mutation) {
   return replacements.reduce((html, [from, to]) => {
@@ -75,6 +87,8 @@ function runSuite(folder: string, html: string, stopEarly: boolean) {
       stdio: 'ignore',
       env: {
         ...process.env,
+        INLAY_CANDIDATE: 'old',
+        INLAY_NEW_URL: '',
         INLAY_CANDIDATE_HTML: candidate,
         PLAYWRIGHT_JSON_OUTPUT_NAME: reportPath,
       },

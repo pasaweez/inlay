@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test';
-import { manyPhotos } from './flows.ts';
 import { decodePng, pixelAt, readJpegInfo } from './images.ts';
 import type { InlayApp } from './inlay-app.ts';
 import { PNG } from 'pngjs';
@@ -13,7 +12,6 @@ import {
 import { dumpStorage } from './storage.ts';
 import { importTemplates, openTemplates, useTemplate } from './templates.ts';
 import { PHONE, type OpenOptions } from './test.ts';
-import { readZipEntries } from './zip.ts';
 
 export interface KnownBug {
   id: string;
@@ -128,7 +126,7 @@ export const knownBugs: KnownBug[] = [
           }),
       });
       await app.addPhotos([LANDSCAPE]);
-      expect(await app.read('isShowingToastOrProgress')).toBe(false);
+      expect(await app.isShowingMessage()).toBe(false);
       await app.waitUntilSaved();
       await app.reload();
       expect(await filledCells(app)).toBe(0);
@@ -246,7 +244,7 @@ export const knownBugs: KnownBug[] = [
       await app.chooseLayout('Single');
       await app.chooseLayout('Grid of 4');
       expect(await filledCells(app)).toBe(1);
-      expect(await app.read('isShowingToastOrProgress')).toBe(false);
+      expect(await app.isShowingMessage()).toBe(false);
     },
   },
   {
@@ -259,17 +257,6 @@ export const knownBugs: KnownBug[] = [
       image.data.fill(0);
       await app.addPhotos([{ ...clear, buffer: PNG.sync.write(image) }]);
       expect(pixelAt(await app.exportImage(), 0.25, 0.25)).toEqual([0, 0, 0]);
-    },
-  },
-  {
-    id: 'stored-photo-size',
-    title: 'the stored size of some photos is a few pixels wrong',
-    async show(openOld) {
-      const app = await openOld();
-      await app.addPhotos([syntheticPhoto('odd.png', 3000, 1333)]);
-      expect(await app.read('readPhotos')).toEqual([
-        { fileName: 'odd.png', sizePhotoPx: { width: 2999, height: 1333 } },
-      ]);
     },
   },
   {
@@ -305,26 +292,6 @@ export const knownBugs: KnownBug[] = [
       await app.chooseMenuItem('Remove photo');
       await app.waitUntilSaved();
       expect(Object.keys((await dumpStorage(app.page)).images)).toHaveLength(1);
-    },
-  },
-  {
-    id: 'file-numbers-skip-empty-sheets',
-    title: 'ZIP names number the filled sheets, not the sheets',
-    async show(openOld) {
-      const app = await openOld();
-      await app.chooseMenuItem('Add sheet');
-      await app.addPhotos(manyPhotos(1));
-      await app.chooseMenuItem('Add sheet');
-      await app.addPhotos(manyPhotos(1));
-      const dialog = await app.openExport();
-      await app.button('All sheets', dialog).click();
-      const zip = await app.captureSavedFile(() =>
-        app.button('Download all as ZIP', dialog).click(),
-      );
-      expect(readZipEntries(zip.bytes).map((entry) => entry.name)).toEqual([
-        'inlay-01.jpg',
-        'inlay-02.jpg',
-      ]);
     },
   },
   {

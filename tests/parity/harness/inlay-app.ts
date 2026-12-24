@@ -68,7 +68,11 @@ export class InlayApp {
 
   async waitUntilIdle() {
     await expect
-      .poll(() => this.read('isBusy'), { message: 'photos finish loading' })
+      .poll(() => this.read('isBusy'), {
+        message: 'photos finish loading',
+        // A loaded machine needs more than the usual 10 s for 16 photos.
+        timeout: 60_000,
+      })
       .toBe(false);
   }
 
@@ -80,9 +84,27 @@ export class InlayApp {
       .toBe(false);
   }
 
+  /**
+   * A toast or a progress chip is on the screen. Both have the role status. CSS finds them, so one that
+   * is hidden from screen readers still counts.
+   */
+  isShowingMessage() {
+    return this.page.evaluate(() =>
+      [...document.querySelectorAll('[role=status]')].some(
+        (element) =>
+          element.textContent.trim() !== '' &&
+          (element.getAnimations().length > 0 ||
+            element.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            })),
+      ),
+    );
+  }
+
   async waitForNoMessage() {
     await expect
-      .poll(() => this.read('isShowingToastOrProgress'), {
+      .poll(() => this.isShowingMessage(), {
         message: 'messages disappear',
         timeout: 15_000,
       })
@@ -196,10 +218,24 @@ export class InlayApp {
     return this.page.getByRole('slider');
   }
 
+  /**
+   * The presses are one run: none waits for the one before. A pause of 400 ms saves the edit, so a slow
+   * test machine would split the run into two undo steps. In the old app's Adjust tools that save also
+   * replaces the ruler, and the rest of the presses would be lost.
+   */
   async pressOnSlider(key: string, times: number) {
+    const { keyboard } = this.page;
+    const isShifted = key.startsWith('Shift+');
+    const plainKey = key.replace('Shift+', '');
     await this.slider().focus();
-    for (let step = 0; step < times; step++)
-      await this.page.keyboard.press(key);
+    if (isShifted) await keyboard.down('Shift');
+    await Promise.all(
+      Array.from({ length: times }, () => [
+        keyboard.down(plainKey),
+        keyboard.up(plainKey),
+      ]).flat(),
+    );
+    if (isShifted) await keyboard.up('Shift');
     await this.settleEdit();
   }
 
@@ -278,9 +314,22 @@ export class InlayApp {
   /** Runs `opener`, which must show an image in the viewer, returns its bytes, and closes the viewer. */
   async imageFromViewer(opener: () => Promise<unknown>) {
     const image = this.viewerImage();
-    await image.evaluate((element) => element.removeAttribute('src'));
+    // A closed dialog can be gone from the page, so there may be no image yet.
+    const address = () =>
+      image.evaluateAll(
+        (images) => images[0]?.getAttribute('src') ?? undefined,
+      );
+    const before = await address();
     await opener();
-    await expect(image).toHaveAttribute('src', /^blob:/, { timeout: 60_000 });
+    await expect
+      .poll(
+        async () => {
+          const now = await address();
+          return now !== before && now?.startsWith('blob:');
+        },
+        { message: 'the viewer shows a new image', timeout: 60_000 },
+      )
+      .toBe(true);
     // Base64 text crosses to the test far faster than an array of numbers.
     const base64 = await image.evaluate(async (element) => {
       const blob = await (
