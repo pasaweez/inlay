@@ -1,0 +1,788 @@
+{
+ "kind": "commits",
+ "chromiumVersion": "161.0.8219.4",
+ "cpuThrottlingRate": 1,
+ "viewport": {
+  "width": 1280,
+  "height": 800
+ },
+ "canvasSize": {
+  "width": 425,
+  "height": 638,
+  "cssWidth": 425,
+  "cssHeight": 638
+ },
+ "coreCount": 8,
+ "summary": {
+  "reducer": {
+   "drag": {
+    "movesSent": {
+     "median": 300,
+     "min": 300,
+     "max": 300
+    },
+    "reactCommits": {
+     "median": 300,
+     "min": 300,
+     "max": 300
+    }
+   },
+   "zoom": {
+    "movesSent": {
+     "median": 298,
+     "min": 296,
+     "max": 298
+    },
+    "reactCommits": {
+     "median": 298,
+     "min": 296,
+     "max": 298
+    }
+   }
+  },
+  "external": {
+   "drag": {
+    "movesSent": {
+     "median": 300,
+     "min": 300,
+     "max": 300
+    },
+    "reactCommits": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    }
+   },
+   "zoom": {
+    "movesSent": {
+     "median": 298,
+     "min": 297,
+     "max": 298
+    },
+    "reactCommits": {
+     "median": 285,
+     "min": 283,
+     "max": 287
+    }
+   }
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1210.5,
+      "taskMs": 1371,
+      "reactCommits": 300,
+      "renders": {
+       "TopBar": 300,
+       "SheetStrip": 300,
+       "ToolKeys": 300,
+       "Ruler": 300
+      },
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 300
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 285,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1193.1,
+      "taskMs": 1444.4,
+      "reactCommits": 298,
+      "renders": {
+       "TopBar": 298,
+       "SheetStrip": 298,
+       "ToolKeys": 298,
+       "Ruler": 298
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 298
+      }
+     },
+     "end": {
+      "zoomRatio": 4.74,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "474%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 5.3
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 4.9
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1165.4,
+      "taskMs": 1312.6,
+      "reactCommits": 0,
+      "renders": {},
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 285,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1142.4,
+      "taskMs": 1488,
+      "reactCommits": 285,
+      "renders": {
+       "ToolKeys": 285,
+       "Ruler": 285
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "end": {
+      "zoomRatio": 4.74,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "474%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 4.6
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 4.8
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1224.7,
+      "taskMs": 1383.9,
+      "reactCommits": 300,
+      "renders": {
+       "TopBar": 300,
+       "SheetStrip": 300,
+       "ToolKeys": 300,
+       "Ruler": 300
+      },
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 300
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 286,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1205,
+      "taskMs": 1466.5,
+      "reactCommits": 298,
+      "renders": {
+       "TopBar": 298,
+       "SheetStrip": 298,
+       "ToolKeys": 298,
+       "Ruler": 298
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 298
+      }
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 4.8
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 4.5
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1167.2,
+      "taskMs": 1313.8,
+      "reactCommits": 0,
+      "renders": {},
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "zoom": {
+      "movesSent": 297,
+      "movesReceived": 297,
+      "zoomTextChanges": 283,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1098.6,
+      "taskMs": 1434.1,
+      "reactCommits": 283,
+      "renders": {
+       "ToolKeys": 283,
+       "Ruler": 283
+      },
+      "counters": {
+       "draws": 297,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 297,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "end": {
+      "zoomRatio": 4.7,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "470%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 4.5
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 4.1
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1183.3,
+      "taskMs": 1331.8,
+      "reactCommits": 0,
+      "renders": {},
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 285,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1158.9,
+      "taskMs": 1482.5,
+      "reactCommits": 285,
+      "renders": {
+       "ToolKeys": 285,
+       "Ruler": 285
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "473%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 4
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3.8
+     }
+    },
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1240.2,
+      "taskMs": 1400.7,
+      "reactCommits": 300,
+      "renders": {
+       "TopBar": 300,
+       "SheetStrip": 300,
+       "ToolKeys": 300,
+       "Ruler": 300
+      },
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 300
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 287,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1234.3,
+      "taskMs": 1510.9,
+      "reactCommits": 298,
+      "renders": {
+       "TopBar": 298,
+       "SheetStrip": 298,
+       "ToolKeys": 298,
+       "Ruler": 298
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 298
+      }
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 3.9
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 3.9
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1162.7,
+      "taskMs": 1320,
+      "reactCommits": 0,
+      "renders": {},
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 287,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1122.6,
+      "taskMs": 1486,
+      "reactCommits": 287,
+      "renders": {
+       "ToolKeys": 287,
+       "Ruler": 287
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 3.9
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3.4
+     }
+    },
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1190.7,
+      "taskMs": 1356.4,
+      "reactCommits": 300,
+      "renders": {
+       "TopBar": 300,
+       "SheetStrip": 300,
+       "ToolKeys": 300,
+       "Ruler": 300
+      },
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 300
+      }
+     },
+     "zoom": {
+      "movesSent": 296,
+      "movesReceived": 296,
+      "zoomTextChanges": 283,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1187.6,
+      "taskMs": 1485.1,
+      "reactCommits": 296,
+      "renders": {
+       "TopBar": 296,
+       "SheetStrip": 296,
+       "ToolKeys": 296,
+       "Ruler": 296
+      },
+      "counters": {
+       "draws": 296,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 296,
+       "staleReads": 0,
+       "reactBehind": 296
+      }
+     },
+     "end": {
+      "zoomRatio": 4.71,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "471%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 3.4
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3.2
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1228.4,
+      "taskMs": 1390,
+      "reactCommits": 300,
+      "renders": {
+       "TopBar": 300,
+       "SheetStrip": 300,
+       "ToolKeys": 300,
+       "Ruler": 300
+      },
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 300
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 286,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1207.9,
+      "taskMs": 1478.6,
+      "reactCommits": 298,
+      "renders": {
+       "TopBar": 298,
+       "SheetStrip": 298,
+       "ToolKeys": 298,
+       "Ruler": 298
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 298
+      }
+     },
+     "end": {
+      "zoomRatio": 4.74,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "474%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.9
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.7
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 300,
+      "movesReceived": 300,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1155.8,
+      "taskMs": 1299.6,
+      "reactCommits": 0,
+      "renders": {},
+      "counters": {
+       "draws": 300,
+       "clampWrites": 0,
+       "pointerMoves": 300,
+       "stateReads": 300,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "zoom": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 285,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 1122.3,
+      "taskMs": 1455.1,
+      "reactCommits": 285,
+      "renders": {
+       "ToolKeys": 285,
+       "Ruler": 285
+      },
+      "counters": {
+       "draws": 298,
+       "clampWrites": 0,
+       "pointerMoves": 0,
+       "stateReads": 298,
+       "staleReads": 0,
+       "reactBehind": 0
+      }
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "473%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.5
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3.3
+     }
+    }
+   ]
+  }
+ ],
+ "rejected": []
+}

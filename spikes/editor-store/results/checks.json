@@ -1,0 +1,101 @@
+{
+ "reducer": {
+  "clamp": {
+   "noChange": {
+    "draws": 60,
+    "clampWrites": 0,
+    "reactCommits": 0,
+    "renders": {},
+    "offsetBefore": 2.203821656050955,
+    "offsetAfter": 2.203821656050955,
+    "historyStepsAdded": 0
+   },
+   "movingRects": {
+    "draws": 60,
+    "clampWrites": 60,
+    "reactCommits": 60,
+    "renders": {
+     "TopBar": 60,
+     "SheetStrip": 60,
+     "ToolKeys": 60,
+     "Ruler": 60
+    },
+    "offsetBefore": 2.203821656050955,
+    "offsetAfter": 1.6566139146013739,
+    "historyStepsAdded": 0
+   }
+  },
+  "strictMode": {
+   "historyStepsAtStart": 1,
+   "historyStepsAfterDrag": 2,
+   "historyStepsAfterZoom": 3,
+   "drag": {
+    "reactCommits": 54,
+    "toolKeysRenderCalls": 108,
+    "draws": 54,
+    "clampWrites": 0,
+    "pointerMoves": 54,
+    "stateReads": 54,
+    "staleReads": 0,
+    "reactBehind": 54
+   },
+   "zoom": {
+    "reactCommits": 53,
+    "toolKeysRenderCalls": 106,
+    "draws": 53,
+    "clampWrites": 0,
+    "pointerMoves": 0,
+    "stateReads": 53,
+    "staleReads": 0,
+    "reactBehind": 53
+   }
+  }
+ },
+ "external": {
+  "clamp": {
+   "noChange": {
+    "draws": 60,
+    "clampWrites": 0,
+    "reactCommits": 0,
+    "renders": {},
+    "offsetBefore": 2.203821656050955,
+    "offsetAfter": 2.203821656050955,
+    "historyStepsAdded": 0
+   },
+   "movingRects": {
+    "draws": 60,
+    "clampWrites": 60,
+    "reactCommits": 0,
+    "renders": {},
+    "offsetBefore": 2.203821656050955,
+    "offsetAfter": 1.6566139146013739,
+    "historyStepsAdded": 0
+   }
+  },
+  "strictMode": {
+   "historyStepsAtStart": 1,
+   "historyStepsAfterDrag": 2,
+   "historyStepsAfterZoom": 3,
+   "drag": {
+    "reactCommits": 0,
+    "toolKeysRenderCalls": 0,
+    "draws": 54,
+    "clampWrites": 0,
+    "pointerMoves": 54,
+    "stateReads": 54,
+    "staleReads": 0,
+    "reactBehind": 0
+   },
+   "zoom": {
+    "reactCommits": 46,
+    "toolKeysRenderCalls": 92,
+    "draws": 50,
+    "clampWrites": 0,
+    "pointerMoves": 0,
+    "stateReads": 50,
+    "staleReads": 0,
+    "reactBehind": 0
+   }
+  }
+ }
+}

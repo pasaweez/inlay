@@ -1,0 +1,25 @@
+{
+ "shared": {
+  "files": {
+   "core.ts": 126
+  },
+  "outsideReactLines": 126,
+  "totalLines": 126
+ },
+ "reducer": {
+  "files": {
+   "reducerStore.ts": 40,
+   "ReducerRoot.tsx": 30
+  },
+  "outsideReactLines": 40,
+  "totalLines": 70
+ },
+ "external": {
+  "files": {
+   "externalStore.ts": 27,
+   "useExternalState.ts": 9
+  },
+  "outsideReactLines": 27,
+  "totalLines": 36
+ }
+}

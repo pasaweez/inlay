@@ -1,0 +1,869 @@
+{
+ "kind": "throttled",
+ "chromiumVersion": "161.0.8219.4",
+ "cpuThrottlingRate": 4,
+ "viewport": {
+  "width": 1280,
+  "height": 800
+ },
+ "canvasSize": {
+  "width": 425,
+  "height": 638,
+  "cssWidth": 425,
+  "cssHeight": 638
+ },
+ "coreCount": 8,
+ "summary": {
+  "old": {
+   "drag": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 3067.3,
+     "min": 3048,
+     "max": 3105.4
+    },
+    "taskMs": {
+     "median": 3449.5,
+     "min": 3351.1,
+     "max": 3471.2
+    },
+    "movesSent": {
+     "median": 290,
+     "min": 288,
+     "max": 297
+    }
+   },
+   "zoom": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 2584.9,
+     "min": 2397.5,
+     "max": 2698.4
+    },
+    "taskMs": {
+     "median": 3181.4,
+     "min": 3030.7,
+     "max": 3305.3
+    },
+    "movesSent": {
+     "median": 245,
+     "min": 216,
+     "max": 254
+    }
+   }
+  },
+  "reducer": {
+   "drag": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.8,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 3094.2,
+     "min": 3076.3,
+     "max": 3214.5
+    },
+    "taskMs": {
+     "median": 3423.2,
+     "min": 3408.5,
+     "max": 3572.3
+    },
+    "movesSent": {
+     "median": 291,
+     "min": 283,
+     "max": 298
+    }
+   },
+   "zoom": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.8,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 2940.6,
+     "min": 2880.6,
+     "max": 2972.1
+    },
+    "taskMs": {
+     "median": 3421.4,
+     "min": 3363.5,
+     "max": 3486
+    },
+    "movesSent": {
+     "median": 265,
+     "min": 261,
+     "max": 269
+    }
+   }
+  },
+  "external": {
+   "drag": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.8,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 3067.3,
+     "min": 3010.8,
+     "max": 3124.9
+    },
+    "taskMs": {
+     "median": 3419.3,
+     "min": 3386.7,
+     "max": 3459.4
+    },
+    "movesSent": {
+     "median": 293,
+     "min": 263,
+     "max": 296
+    }
+   },
+   "zoom": {
+    "frameMedianMs": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "frameP95Ms": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.8
+    },
+    "longTaskCount": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scriptMs": {
+     "median": 2972.7,
+     "min": 2478.6,
+     "max": 3056
+    },
+    "taskMs": {
+     "median": 3473.5,
+     "min": 3095.3,
+     "max": 3612.8
+    },
+    "movesSent": {
+     "median": 276,
+     "min": 218,
+     "max": 284
+    }
+   }
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "old",
+     "drag": {
+      "movesSent": 297,
+      "movesReceived": 297,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3048,
+      "taskMs": 3351.1
+     },
+     "zoom": {
+      "movesSent": 216,
+      "movesReceived": 216,
+      "zoomTextChanges": 216,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2397.5,
+      "taskMs": 3030.7
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "historySteps": 5
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 3.4
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3
+     }
+    },
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 283,
+      "movesReceived": 283,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3076.3,
+      "taskMs": 3408.5
+     },
+     "zoom": {
+      "movesSent": 263,
+      "movesReceived": 263,
+      "zoomTextChanges": 252,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2914.5,
+      "taskMs": 3421.4
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 3.1
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 3
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 294,
+      "movesReceived": 294,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3124.9,
+      "taskMs": 3459.4
+     },
+     "zoom": {
+      "movesSent": 279,
+      "movesReceived": 279,
+      "zoomTextChanges": 264,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2993,
+      "taskMs": 3491.5
+     },
+     "end": {
+      "zoomRatio": 4.68,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "468%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 3
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.8
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 291,
+      "movesReceived": 291,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3094.2,
+      "taskMs": 3423.2
+     },
+     "zoom": {
+      "movesSent": 269,
+      "movesReceived": 269,
+      "zoomTextChanges": 261,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2966.9,
+      "taskMs": 3486
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "473%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.8
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.6
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 293,
+      "movesReceived": 293,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3057.8,
+      "taskMs": 3386.7
+     },
+     "zoom": {
+      "movesSent": 252,
+      "movesReceived": 252,
+      "zoomTextChanges": 244,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2745,
+      "taskMs": 3289
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.6
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.8
+     }
+    },
+    {
+     "name": "old",
+     "drag": {
+      "movesSent": 290,
+      "movesReceived": 290,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3062.5,
+      "taskMs": 3446.2
+     },
+     "zoom": {
+      "movesSent": 245,
+      "movesReceived": 245,
+      "zoomTextChanges": 245,
+      "frameCount": 301,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2584.9,
+      "taskMs": 3181.4
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "historySteps": 5
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.6
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.6
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 296,
+      "movesReceived": 296,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3114.3,
+      "taskMs": 3435
+     },
+     "zoom": {
+      "movesSent": 284,
+      "movesReceived": 284,
+      "zoomTextChanges": 275,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3056,
+      "taskMs": 3612.8
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.6
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.8
+     }
+    },
+    {
+     "name": "old",
+     "drag": {
+      "movesSent": 297,
+      "movesReceived": 297,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3105.4,
+      "taskMs": 3471.2
+     },
+     "zoom": {
+      "movesSent": 254,
+      "movesReceived": 254,
+      "zoomTextChanges": 254,
+      "frameCount": 301,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2692,
+      "taskMs": 3305.3
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "historySteps": 5
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.8
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.7
+     }
+    },
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 295,
+      "movesReceived": 295,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3214.5,
+      "taskMs": 3572.3
+     },
+     "zoom": {
+      "movesSent": 261,
+      "movesReceived": 261,
+      "zoomTextChanges": 251,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2880.6,
+      "taskMs": 3363.5
+     },
+     "end": {
+      "zoomRatio": 4.71,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "471%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.7
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.3
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "old",
+     "drag": {
+      "movesSent": 289,
+      "movesReceived": 289,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3067.3,
+      "taskMs": 3449.9
+     },
+     "zoom": {
+      "movesSent": 236,
+      "movesReceived": 236,
+      "zoomTextChanges": 236,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2532.5,
+      "taskMs": 3114.8
+     },
+     "end": {
+      "zoomRatio": 4.69,
+      "offsetXCellFraction": 0.776880424300868,
+      "historySteps": 5
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.4
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.4
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 290,
+      "movesReceived": 290,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3067.3,
+      "taskMs": 3393.3
+     },
+     "zoom": {
+      "movesSent": 276,
+      "movesReceived": 276,
+      "zoomTextChanges": 265,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2972.7,
+      "taskMs": 3473.5
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.4
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.3
+     }
+    },
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 298,
+      "movesReceived": 298,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3143.7,
+      "taskMs": 3436.9
+     },
+     "zoom": {
+      "movesSent": 266,
+      "movesReceived": 266,
+      "zoomTextChanges": 255,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2940.6,
+      "taskMs": 3405.8
+     },
+     "end": {
+      "zoomRatio": 4.68,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "468%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.3
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.2
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "isDisturbed": false,
+   "runs": [
+    {
+     "name": "reducer",
+     "drag": {
+      "movesSent": 286,
+      "movesReceived": 286,
+      "zoomTextChanges": 0,
+      "frameCount": 300,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3088,
+      "taskMs": 3414.8
+     },
+     "zoom": {
+      "movesSent": 265,
+      "movesReceived": 265,
+      "zoomTextChanges": 254,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2972.1,
+      "taskMs": 3485.7
+     },
+     "end": {
+      "zoomRatio": 4.72,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "472%",
+      "isRenderedStateNewest": true,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.2
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 2.5
+     }
+    },
+    {
+     "name": "old",
+     "drag": {
+      "movesSent": 288,
+      "movesReceived": 288,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3073.4,
+      "taskMs": 3449.5
+     },
+     "zoom": {
+      "movesSent": 248,
+      "movesReceived": 248,
+      "zoomTextChanges": 248,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2698.4,
+      "taskMs": 3279.8
+     },
+     "end": {
+      "zoomRatio": 4.73,
+      "offsetXCellFraction": 0.776880424300868,
+      "historySteps": 5
+     },
+     "probeBefore": {
+      "p95Ms": 16.7,
+      "load1": 2.5
+     },
+     "probeAfter": {
+      "p95Ms": 16.7,
+      "load1": 2.6
+     }
+    },
+    {
+     "name": "external",
+     "drag": {
+      "movesSent": 263,
+      "movesReceived": 263,
+      "zoomTextChanges": 0,
+      "frameCount": 299,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 3010.8,
+      "taskMs": 3419.3
+     },
+     "zoom": {
+      "movesSent": 218,
+      "movesReceived": 218,
+      "zoomTextChanges": 212,
+      "frameCount": 298,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "longTaskCount": 0,
+      "longTaskTotalMs": 0,
+      "scriptMs": 2478.6,
+      "taskMs": 3095.3
+     },
+     "end": {
+      "zoomRatio": 4.71,
+      "offsetXCellFraction": 0.776880424300868,
+      "shownZoom": "471%",
+      "isRenderedStateNewest": null,
+      "historySteps": 3
+     },
+     "probeBefore": {
+      "p95Ms": 16.8,
+      "load1": 2.5
+     },
+     "probeAfter": {
+      "p95Ms": 16.8,
+      "load1": 3.5
+     }
+    }
+   ]
+  }
+ ],
+ "rejected": []
+}
