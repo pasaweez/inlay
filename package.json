@@ -1,0 +1,27 @@
+{
+  "name": "inlay",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "prettier": {
+    "singleQuote": true
+  },
+  "scripts": {
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "oxlint --disable-nested-config",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @inlay/parity test"
+  },
+  "devDependencies": {
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "prettier": "^3",
+    "typescript": "5.9.3"
+  }
+}
