@@ -28,7 +28,7 @@ The old app ran in headless Chromium, WebKit, and Firefox on macOS. Test photos 
 The owner decided these three:
 
 - **The look stays 100 % the same.** shadcn/ui gives the behavior of a part, such as a dialog or a menu. The style comes from the old CSS, not from the shadcn defaults. Where a shadcn part cannot match the old look or behavior, use a plain element and say why.
-- **One way to save: a normal browser download.** The Claude save path goes away.
+- **One way to save: a normal browser download.** The Claude save path goes away. The new app has the download from its first version, because without it there is no save to test. It is a known difference.
 - **Showcase photos come from free sources.** Each has its source, author, and license in the repo.
 
 The other decisions:
@@ -52,6 +52,8 @@ The other decisions:
 - CDN files are served from local copies. Clock, random values, and motion are fixed.
 - Scope: each working row of the feature list: photos, 15 layouts, 7 papers in both directions, frame, adjust, zoom, drag, pinch, wheel, swap, fit, undo, templates, all export paths, keyboard, reload, phone and desktop.
 - Extra cases:
+  - Change the Layout with motion on and a controlled clock. A moving Cell clamps the photo offset in another way than a still one, so tests with reduced motion miss it.
+  - Draw a thumbnail with a photo at its offset limit, on papers where the thumbnail height is rounded: 4×6 landscape, 5×7, 6×8 portrait, 8×10 landscape, A4, and Story. Old and new need the same canvas pixels, so also the same device pixel ratio.
   - Pan to an edge, change margin, layout, and paper, then change back. Compare offsets, export, and undo.
   - Open a project and a template file that the old app saved. Include old formats that `migrate()` handles.
   - Wheel zoom. React adds wheel listeners as passive, so `preventDefault()` needs a manual listener.
@@ -63,7 +65,7 @@ The other decisions:
 
 - `docs/CONTEXT.md` is the glossary, in the format of the boilerplate: term, meaning, words to avoid. It is written before the new code, from the specs, the UI text, and the old code.
 - First terms: Project, Sheet, Cell, Photo, Layout, Paper Size, Margin, Spacing, Corner Radius, Adjustment, Template, Offset, Zoom, Fit, Fill, Snap, Guide, Borderless Print, Edge Allowance, Export.
-- The glossary also defines the coordinate spaces: percent of sheet width, canvas pixel, CSS pixel, millimetre, and fraction of a cell. The old code mixes these.
+- The glossary also defines the coordinate spaces: percent of sheet width, canvas pixel, CSS pixel, photo pixel, millimetre, fraction of a cell, fraction of the layout area, and fraction of the sheet width. The old code mixes these.
 - A number with a unit has the unit in its name: `marginPercent`, `snapDistanceCssPx`, `saveDelayMs`, `paperWidthMm`.
 - A linter can ban wrong words. It cannot prove that the right word is used. Review checks that.
 - Function size: there is no standard number, and good sources disagree. Rule: split when a part has its own name and can be read alone. Join when you must read both parts to understand one. A lint warning, not an error, starts at 60 lines or complexity 15. These two numbers are our choice.
@@ -73,7 +75,7 @@ The other decisions:
 
 | Question | Measure | Choose |
 |---|---|---|
-| Which store: `useReducer`, or a small store with `useSyncExternalStore`? | React commits and frame time during a 5 s drag with 16 photos | The simpler one, unless it is slower than the old app |
+| Which store: `useReducer`, or a small store with `useSyncExternalStore`? | React commits and frame time during a 5 s drag and a 5 s zoom on the ruler. Chromium only, 5 runs, 4 photos, no color adjustments. Both options, with the old app as the reference | The simpler one, unless it is slower than the old app |
 | Do old and new match on Linux CI? | Pixel difference in 6 runs for each browser | Exact match, or the smallest tolerance the old app needs against itself |
 | Which clip format? | Size, sharpness, and real display on GitHub, in light, dark, and reduced motion | The smallest one that plays and can be paused |
 
@@ -83,21 +85,25 @@ The other decisions:
 |---|---|---|
 | 1. Test suite on the old app | Builder and verifier | Green 6 times in a row, and all planned breaks are caught |
 | 2. Glossary, types, and module interfaces | One agent, then one reviewer | Merged. No lane may change them alone |
-| 3. Empty React app, CI, image, first deploy | One agent | The image runs, and a rollback was tried |
-| 4. Build: (a) drawing, geometry, export; (b) storage, photos, templates; (c) UI | Lanes, one worktree each | The checks of each lane pass |
+| 3. Empty React app, stub files, CI, image, first deploy | One agent | The stubs compile, the image runs, and a rollback was tried |
+| 4. Build: (a) drawing, geometry, export; (b) storage, photos, templates; (c) editor and test hook; (d) UI components, start file, styles | Lanes, one worktree each | The checks of each lane pass |
 | 5. Join and prove parity | Reviewers: behavior, code and names, accessibility | The full suite is green on `new`, with only listed differences |
-| 6. Launch fixes: normal download, no blank save, safe template import | One agent, one pull request each | Each has a test that failed first |
+| 6. Launch fixes: no blank save, safe template import | One agent, one pull request each | Each has a test that failed first |
 | 7. Launch | Builder and verifier | The checks in "Deploy" pass |
 | 8. README and clip | Builder and verifier | A person who does not know Inlay can say what it does after one look |
+
+**Stub files in step 3.** Each file that has a signature block in `docs/ARCHITECTURE.md` is added with this signature and a body that throws "not implemented". The files in `domain/` are written in full. So all four lanes compile from the first day, and lane (d) can build against the `Editor` interface before lane (c) is ready. After step 3 the signatures live in the code. The same pull request deletes the blocks in `docs/ARCHITECTURE.md`, and only the text about them stays.
+
+**Deleted after the switch**, in the pull request that removes the old app: `docs/legacy-names.md` and the table "Old lines and new files" in `docs/ARCHITECTURE.md`. The tables about saved data move next to the storage code first.
 
 Step 8 is last because the clip must show an export that works.
 
 ## Deploy
 
-- CI builds a web image and pushes it to GHCR. The server pulls it, checks health, and goes back to the old image by itself when the check fails. Two other apps on the server work this way already.
-- The app has no login by design: it is a public static page and photos never leave the browser. This is an exception to the server rule that each app asks for a login.
-- Checks: page and assets give 200, a missing asset gives 404, no port is open on the home network, other apps still work, and the security headers are present.
-- The tunnel update replaces the whole rule list. Follow the private runbook: read, copy, change, check, undo.
+- CI builds a web image. The server runs this image, checks its health, and goes back to the old image by itself when the check fails.
+- The app is a public static page with no login. Photos never leave the browser.
+- Checks from outside: the address and its assets give 200, a missing asset gives 404, and the security headers are present.
+- For all steps on the server, follow the private runbook.
 
 ## README
 
@@ -116,4 +122,4 @@ Step 8 is last because the clip must show an export that works.
 
 ## Later issues
 
-Two tabs overwrite each other. A failed photo save is silent. Edits just before a reload are lost. Transparent PNG turns black. Margin buttons stick on some papers. The Photos tab cannot select a cell. Filled cells cannot be reached by keyboard. Story DPI is wrong. Fewer cells drop photos with no notice. No offline support.
+If loading fails at start, the empty project can replace the saved one. Two tabs overwrite each other. A failed photo save is silent. Edits just before a reload are lost. Transparent PNG turns black. Margin buttons stick on some papers. The Photos tab cannot select a cell. Filled cells cannot be reached by keyboard. Story DPI is wrong. Fewer cells drop photos with no notice. No offline support.
