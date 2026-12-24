@@ -95,7 +95,8 @@ fails the test. An entry without `comparison` expects the whole test to fail. Th
   The canvas animations, the fling of the ruler, and the loading shimmer are not compared.
 - What a screen reader says, and keyboard focus order.
 - Press and focus styles, and hover on a control that another element covers.
-- Long press on the step buttons, double tap to reset, the toolbar swipe, and the offset rubber band.
+- The long-press menu of a phone.
+- A double tap on an Adjust ruler. It does nothing in the old app, against row 85 of the behavior list.
 - Story density and the known bugs, on purpose.
 - Screens that the walk does not visit, such as each single adjustment tool and each margin side.
 - `docs/behaviors-to-keep.md` is not mapped to tests row by row.

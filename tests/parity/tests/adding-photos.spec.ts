@@ -227,7 +227,7 @@ test.describe('while photos load', () => {
     openApp,
   }) => {
     const app = await openApp();
-    const toast = async () => app.read('isShowingToastOrProgress');
+    const toast = async () => app.isShowingMessage();
     await app.page.locator('input[aria-label="Add photos"]').setInputFiles([
       {
         name: 'notes.pdf',

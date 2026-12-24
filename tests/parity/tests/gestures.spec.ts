@@ -325,7 +325,7 @@ test.describe('touch', () => {
     await app.page.keyboard.press('f');
     await app.page.clock.runFor(6_000);
     await close();
-    expect(await app.read('isShowingToastOrProgress')).toBe(false);
+    expect(await app.isShowingMessage()).toBe(false);
   });
 
   test('the sheet keeps touch gestures to itself', async ({ openApp }) => {

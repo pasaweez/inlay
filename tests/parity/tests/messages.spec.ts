@@ -18,7 +18,7 @@ const FIXED_TIME = new Date('2026-03-15T10:30:00Z');
 const menu = (app: InlayApp) => app.page.getByRole('menu');
 const menuItem = (app: InlayApp, name: string) =>
   app.page.getByRole('menuitem', { name, exact: true });
-const showsMessage = (app: InlayApp) => app.read('isShowingToastOrProgress');
+const showsMessage = (app: InlayApp) => app.isShowingMessage();
 
 test.describe('toasts', () => {
   test('one stays 2.6 s, and 5 s with an action', async ({ openApp }) => {

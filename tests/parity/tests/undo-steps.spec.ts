@@ -321,6 +321,6 @@ test.describe('autosave', () => {
     await app.page.clock.runFor(3_000);
     await app.choosePaper('5×7 in');
     await app.page.clock.runFor(700);
-    expect(await app.read('isShowingToastOrProgress')).toBe(false);
+    expect(await app.isShowingMessage()).toBe(false);
   });
 });

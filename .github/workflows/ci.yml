@@ -33,7 +33,12 @@ jobs:
 
   parity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
+    # Three machines share the tests, because one ran for almost 30 minutes.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # The image has the browsers and their system libraries. Installing them took half of the job.
     # Its tag is the version of @playwright/test in tests/parity, and both change together.
     container:
@@ -55,10 +60,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm test --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: parity-report
+          name: parity-report-${{ matrix.shard }}
           path: tests/parity/playwright-report
           retention-days: 7
