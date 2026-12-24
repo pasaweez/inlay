@@ -1,0 +1,28 @@
+{
+  "name": "inlay-editor-store-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --mode profiling",
+    "typecheck": "tsc --noEmit",
+    "measure": "node run/measure.mjs",
+    "check": "node run/checks.mjs",
+    "lines": "node run/count-lines.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.5"
+  },
+  "prettier": {
+    "singleQuote": true
+  }
+}

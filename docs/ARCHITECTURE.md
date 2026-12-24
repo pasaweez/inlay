@@ -2,7 +2,7 @@
 
 The modules of `apps/web/src`, their public functions, and who owns what. The words come from [CONTEXT.md](CONTEXT.md). The plan is in [specs/react-migration/spec.md](../specs/react-migration/spec.md). Old names are in [legacy-names.md](legacy-names.md). Line numbers point to `index.html` (v5.9).
 
-Status: design for step 2 of the plan. No code exists yet. The store is still open, see [The store experiment](#the-store-experiment).
+Status: design for step 2 of the plan. No code exists yet. The store is chosen, see [The store experiment](#the-store-experiment).
 
 **After step 3 of the plan the signatures live in the code.** Step 3 copies each signature block into its file. The same pull request deletes the blocks here. This document then keeps only the text about them, so that the two cannot disagree.
 
@@ -655,7 +655,7 @@ export function applyTemplateToProject(project: Project, template: Template): Pr
 
 **Tab and Photo Editing.** The old app had one value for both. Selecting a Cell from any Tab starts Photo Editing with the Zoom tool. Leaving it with Done, Escape, Undo, or a change of Sheet always shows the Layout tab, not the Tab from before. So `selectCell()` sets `activeTab` to `'layout'` when Photo Editing starts.
 
-The store interface is the same for both options of the experiment. The other modules see only this.
+The other modules see only this interface.
 
 ```ts
 // editor/editorStore.ts
@@ -1190,32 +1190,7 @@ Delete this table after the switch, in the pull request that removes the old app
 
 ## The store experiment
 
-The plan asks: `useReducer`, or a small store with `useSyncExternalStore`? This is the setup. It is small on purpose: one browser and one light scene are enough for this choice. It goes in `spikes/editor-store/` with its result.
-
-**Two options, one interface.** Both give the `EditorStore` interface above.
-
-- **A, `useReducer`:** the reducer runs in a root component. An outside copy of the newest state serves `getState()`, because gestures and the draw loop read state between renders. React does not allow writing a ref while it renders, so the wrapper around `dispatch` updates the copy.
-- **B, small store:** a plain object with listeners. `useEditor` uses `useSyncExternalStore`.
-
-**The same in both:** a copy of the old geometry and drawing code, the Preview loop, the gestures, and real React parts that listen: top bar, Tool Keys, Ruler, and Sheet Strip.
-
-**Scene:** Grid of 4 on 4×6 paper, 4 Photos of 1500 × 1000 photo pixels, two Sheets, all Adjustments 0, one Selected Cell with Zoom 2. The old code reads every pixel when an Adjustment is not 0, and that would hide the cost of the store. Wait for all Preview Bitmaps before the start.
-
-| Run | Why |
-|---|---|
-| Drag for 5 s | Frame time and the clamp. In a Drag, the old app changes no text |
-| Zoom on the Ruler for 5 s | Here the UI changes with each move |
-
-**Compare:** A, B, and the old app as the reference. Five runs of each in Chromium, in mixed order, production build, same window size.
-
-**Measure:** React commits (`Profiler`, in a profiling build), time between frames (median and 95th percentile), and long tasks where the browser reports them.
-
-**Choose:** the simpler one, unless it is slower than the old app. Fix two words before the run:
-
-- "Simpler" is A when it needs no more code outside React than B. Count the lines of the store, the hook, and the wrapper. React docs prefer built-in state when it is possible.
-- "Slower" means: the median of the 95th percentile over five runs is above the highest of the five runs of the old app.
-
-Also check that Strict Mode adds no second History Step, and that a clamp in the draw loop does not make React render in each frame.
+Done. The store is a plain object with listeners, read through `useSyncExternalStore`. Result: [spikes/editor-store](../spikes/editor-store/README.md). Decision: [ADR 0001](adr/0001-small-outside-store-for-the-editor.md).
 
 ## Where the product spec is behind the code
 
