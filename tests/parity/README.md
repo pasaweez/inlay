@@ -1,13 +1,13 @@
 # Parity tests
 
-One suite for the old app (`index.html`) and for the React app that will replace it.
+This suite checks that the React app in `apps/web` looks and works like the old app in `index.html`.
 
 ## What it proves
 
 A **reference** and a **candidate** run side by side, in the same job and the same browser. The
 reference is always the old app. `INLAY_CANDIDATE` says which app the candidate is: `old` or `new`.
 Without it the candidate is the old app, except in CI, where it must be set. The report shows it in its
-title, and each test name has the tag `@candidate-old` or `@candidate-new`. No stored image is used.
+title, and each test name has the tag `@candidate-old` or `@candidate-new`. The suite stores no images.
 
 | Tests | Run on | Check |
 |---|---|---|
@@ -17,7 +17,8 @@ title, and each test name has the tag `@candidate-old` or `@candidate-new`. No s
 | Other `*.spec.ts` | candidate | behavior |
 | `known-bugs.spec.ts` | reference | what the old app does wrong today; **not** a requirement for the new app |
 
-Pixels must be equal. The old app gives no difference against itself, so there is no tolerance.
+Exported pixels must be equal. A screenshot of the new app may differ by 2 of 255 levels, because Chromium
+blends the edges of some letters differently. The old app gives no difference against itself.
 
 Chromium runs everything. Firefox and WebKit run the tests marked `@cross-browser`.
 

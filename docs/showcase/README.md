@@ -1,6 +1,6 @@
 # Showcase
 
-The pictures and the clip in the main README. Make them again after a change of the look:
+This folder holds the pictures and the clip of the main README. When the app looks different, make them again:
 
 ```sh
 cd tests/parity
@@ -8,11 +8,11 @@ pnpm install-browsers
 node scripts/record-showcase.ts
 ```
 
-It needs `ffmpeg`. It uses the live app. Give another address to use a local one: `node scripts/record-showcase.ts http://127.0.0.1:4173/`.
+The script needs `ffmpeg` and opens the live app. To record a local one, add its address, such as `node scripts/record-showcase.ts http://127.0.0.1:4173/`.
 
 ## Photos
 
-All four are by Jebulon on Wikimedia Commons, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They were read on 2026-12-24, made smaller (1600 px on the long side), and saved with no camera or place data.
+Jebulon published all four on Wikimedia Commons under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The copies here are from 2026-12-24. They are 1600 px on the long side and hold no camera or location data.
 
 | File | Source |
 |---|---|
