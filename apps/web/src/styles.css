@@ -518,10 +518,14 @@
   opacity: 0.35;
 }
 
-/* Radix puts the menu in a box that it moves. Menu.tsx places the menu itself. */
+/*
+ * Radix puts the menu in a box that it moves. Menu.tsx places the menu itself. On a sharp screen Radix
+ * also sets will-change, and then the fixed menu would start at this box and not at the window.
+ */
 [data-radix-popper-content-wrapper] {
   position: static !important;
   transform: none !important;
+  will-change: auto !important;
 }
 
 .fade-in {

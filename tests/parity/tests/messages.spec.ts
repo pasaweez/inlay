@@ -11,7 +11,13 @@ import {
   openTemplates,
   saveTemplate,
 } from '../harness/templates.ts';
-import { expect, test, type OpenOptions } from '../harness/test.ts';
+import {
+  DESKTOP,
+  expect,
+  PHONE,
+  test,
+  type OpenOptions,
+} from '../harness/test.ts';
 
 const FIXED_TIME = new Date('2026-03-15T10:30:00Z');
 
@@ -46,6 +52,21 @@ test.describe('toasts', () => {
 });
 
 test.describe('menus and dialogs', () => {
+  // On a sharp screen Radix changes the box around the menu. It once put the menu 52 px too low.
+  for (const viewport of [DESKTOP, PHONE])
+    test(`a menu opens at its button on a sharp screen, ${viewport.width} px wide`, async ({
+      openApp,
+    }) => {
+      const readMenuBox = async (role: 'reference' | 'candidate') => {
+        const app = await openApp(role, { viewport, deviceScaleFactor: 2 });
+        await app.button('More').click();
+        return menu(app).boundingBox();
+      };
+      expect(await readMenuBox('candidate')).toEqual(
+        await readMenuBox('reference'),
+      );
+    });
+
   test('a menu takes the focus, and "Clear sheet" is off on an empty sheet', async ({
     openApp,
   }) => {
