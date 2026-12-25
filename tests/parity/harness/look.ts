@@ -55,7 +55,15 @@ function readLayer() {
           [...rule.cssRules]
             .map((frame) => {
               const { keyText, style } = frame as CSSKeyframeRule;
-              return `${keyText}{${style.cssText}}`;
+              // Sorted, and one way to write "no background": a build step may write the same rule differently.
+              const declarations = [...style.cssText.matchAll(/[^;]+;/g)]
+                .map(([text]) =>
+                  text
+                    .trim()
+                    .replace('background: 0px 0px;', 'background: none;'),
+                )
+                .sort();
+              return `${keyText}{${declarations.join(' ')}}`;
             })
             .join(''),
         );

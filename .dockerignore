@@ -1,0 +1,12 @@
+# Only what the web build reads enters the build.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps/web
+apps/web/node_modules
+apps/web/dist
+**/.env*
+# The lockfile names this package.
+!tests/parity/package.json

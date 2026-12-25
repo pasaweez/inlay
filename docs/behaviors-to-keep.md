@@ -155,7 +155,7 @@ The "Why" column says where the reason comes from:
 | # | Behavior | Lines | Why | Module |
 |---|---|---|---|---|
 | 105 | Export decodes the saved Photo again at full size. It does not use the Preview Bitmap. | 1074-1076 | Spec 7.3 | `export/exportSheet` |
-| 106 | A Photo that has only a thumbnail shows in the Preview but is empty in the export. | 1075-1076 | Spec 4.12 lists it as a limit | `export/exportSheet` |
+| 106 | A Photo that has only a thumbnail shows in thumbnails but is empty in the Preview and in the export. | 1075-1076 | Spec 4.12 lists it as a limit | `export/exportSheet` |
 | 107 | "Save images" is ready only after all files are made. The tap opens the system share dialog with nothing to wait for. | 1004-1009 | Spec 7.5: the phone opens its share dialog only directly after a tap | `ui/ExportDialog` |
 | 108 | A new prepare run stops the older one. | 1004-1006 | Reading | `ui/ExportDialog` |
 | 109 | If the user closes the system share dialog, no message shows. | 1009 | Spec 7.5 | `export/saveFile` |

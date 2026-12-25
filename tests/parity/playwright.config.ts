@@ -41,7 +41,15 @@ export default defineConfig({
   ],
   use: { actionTimeout: 20_000 },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Chromium on Linux picks color or grey text edges for each layer, and picked differently for
+        // the title of the two apps. Grey for both, so that the shapes of the letters are compared.
+        launchOptions: { args: ['--disable-lcd-text'] },
+      },
+    },
     {
       name: 'firefox',
       grep: /@cross-browser/,

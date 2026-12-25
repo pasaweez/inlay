@@ -1,6 +1,7 @@
 import type { Page, TestInfo } from '@playwright/test';
-import { expectSamePixels } from './images.ts';
+import { expectSamePixels, SCREENSHOT_ALLOWED_LEVELS } from './images.ts';
 import type { InlayApp } from './inlay-app.ts';
+import { candidateMode } from './candidate-mode.ts';
 import { expectParity } from './known-differences.ts';
 import { readLook, type Look } from './look.ts';
 import type { AppPair } from './pair.ts';
@@ -61,7 +62,13 @@ export function screenWalk(pair: AppPair, testInfo: TestInfo) {
       await after?.(app);
     }
     const [reference, candidate] = looks;
-    await expectSamePixels(testInfo, name, shots[0], shots[1]);
+    await expectSamePixels(
+      testInfo,
+      name,
+      shots[0],
+      shots[1],
+      candidateMode() === 'new' ? SCREENSHOT_ALLOWED_LEVELS : 0,
+    );
     expectParity('roles', name, candidate.tree, reference.tree);
     expectParity('state', name, candidate.values, reference.values);
     expectParity('motion', name, candidate.motion, reference.motion);

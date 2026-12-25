@@ -88,15 +88,16 @@ fails the test. An entry without `comparison` expects the whole test to fail. Th
 
 ## What it does not cover
 
-- There is no new app yet. The `new` path has run only against the old page dressed as one.
 - Real phones, the real share sheet, printing, HEIC photos, and iOS canvas size limits.
 - Pinch outside Chromium. Only Chromium can send real touch points.
 - The frames of an animation. The tests compare how each one is defined, not how it looks on the way.
   The canvas animations, the fling of the ruler, and the loading shimmer are not compared.
+- Color text edges (LCD text). Chromium runs with grey edges. On Linux it picked color edges for the
+  title of the new app on a phone-size screen, and grey ones in the old app.
 - What a screen reader says, and keyboard focus order.
 - Press and focus styles, and hover on a control that another element covers.
 - The long-press menu of a phone.
-- A double tap on an Adjust ruler. It does nothing in the old app, against row 85 of the behavior list.
+- A double tap on an Adjust ruler. It does nothing in the old app, against row 85 of the behavior list. The new app resets the level.
 - Story density and the known bugs, on purpose.
 - Screens that the walk does not visit, such as each single adjustment tool and each margin side.
 - `docs/behaviors-to-keep.md` is not mapped to tests row by row.

@@ -13,13 +13,21 @@ export function pixelAt(bytes: Buffer, xFraction: number, yFraction: number) {
   return [...image.data.subarray(offset, offset + 3)];
 }
 
-function differenceImage(reference: PNG, candidate: PNG) {
+function differenceImage(
+  reference: PNG,
+  candidate: PNG,
+  allowedLevels: number,
+) {
   const output = new PNG({ width: reference.width, height: reference.height });
   let changedPixels = 0;
   for (let offset = 0; offset < reference.data.length; offset += 4) {
-    const changed = !reference.data
-      .subarray(offset, offset + 4)
-      .equals(candidate.data.subarray(offset, offset + 4));
+    let changed = false;
+    for (let channel = offset; channel < offset + 4; channel++)
+      if (
+        Math.abs(reference.data[channel] - candidate.data[channel]) >
+        allowedLevels
+      )
+        changed = true;
     if (changed) changedPixels++;
     const grey = reference.data[offset] >> 2;
     output.data.set(
@@ -31,20 +39,26 @@ function differenceImage(reference: PNG, candidate: PNG) {
 }
 
 /**
- * Exact pixel equality. The old app gives no difference against itself in the same browser process,
- * so there is no tolerance to allow.
+ * Chromium blends the edges of the letters in the top bar on a phone 1 or 2 levels of 255 differently in
+ * the new page. Nobody can see that. Only for screenshots: exported pictures must be equal.
  */
+export const SCREENSHOT_ALLOWED_LEVELS = 2;
+
+/** Exact pixel equality, unless `allowedLevels` says how far a color channel may be off. */
 export async function expectSamePixels(
   testInfo: TestInfo,
   name: string,
   reference: Buffer,
   candidate: Buffer,
+  allowedLevels = 0,
 ) {
   const first = decodePng(reference);
   const second = decodePng(candidate);
   const sameSize =
     first.width === second.width && first.height === second.height;
-  const difference = sameSize ? differenceImage(first, second) : null;
+  const difference = sameSize
+    ? differenceImage(first, second, allowedLevels)
+    : null;
   if (!sameSize || difference!.changedPixels > 0) {
     const images = {
       reference,
