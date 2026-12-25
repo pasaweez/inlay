@@ -1,0 +1,793 @@
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'tailwindcss';
+
+/* The old hover rules also apply on touch devices. */
+@custom-variant hover (&:hover);
+
+:root {
+  /* light-dark() reads this. The browser follows the system. */
+  color-scheme: light dark;
+  --surface: light-dark(#ece6db, #161513);
+  --surface-raised: light-dark(#f8f4ed, #22201d);
+  --surface-pressed: light-dark(#e3dbcc, #2e2b27);
+  --ink: light-dark(#1d1a16, #efe9df);
+  --ink-muted: light-dark(#6b6358, #a0978a);
+  --line: light-dark(#d3c9b8, #3a3631);
+  --solid: light-dark(#1d1a16, #efe9df);
+  --solid-ink: light-dark(#f8f4ed, #161513);
+  --brand: light-dark(#c93a24, #ff7a5c);
+  --warning: light-dark(#b4232a, #ff8a8a);
+  --stage: light-dark(#e6dfd2, #191816);
+}
+
+@theme {
+  --color-*: initial; /* No Tailwind color can slip in. */
+  /* The old sizes are px. In rem they would grow with the font setting of the browser. */
+  --spacing: 4px;
+  --breakpoint-*: initial;
+  --breakpoint-wide: 1024px;
+  --font-sans: 'Geist Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease-app: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-pressed: var(--surface-pressed);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-solid: var(--solid);
+  --color-solid-ink: var(--solid-ink);
+  --color-brand: var(--brand);
+  --color-warning: var(--warning);
+  --color-stage: var(--stage);
+}
+
+/* In a layer: a rule with no layer would beat every utility class. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font:
+      15px/1.4 'Geist Sans',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* The old layout puts the parts of the app directly in body. */
+  #root {
+    display: contents;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  svg.lucide {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.5;
+  }
+  /* The stroke keeps its width at every icon size. */
+  svg.lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+  button {
+    transition: transform 0.12s var(--ease-app);
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  /* Preflight of Tailwind changes these. The old app has the looks of the browser. */
+  ::placeholder {
+    color: revert;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* The window: one column, and a grid around the Sheet on a phone and on a wide screen. */
+.rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  position: relative;
+}
+.stage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 24px;
+  background-color: var(--stage);
+  background-image:
+    linear-gradient(
+      light-dark(rgba(120, 100, 70, 0.1), rgba(255, 255, 255, 0.04)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      light-dark(rgba(120, 100, 70, 0.1), rgba(255, 255, 255, 0.04)) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+  background-position: center;
+}
+.strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 16px 8px;
+  scrollbar-width: none;
+  justify-content: safe center;
+  align-items: center;
+}
+.strip:empty {
+  display: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.tools {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.grab {
+  display: none;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+}
+.tabs[data-dim='true'] .tab {
+  opacity: 0.4;
+}
+.tab {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  height: 58px;
+  align-content: center;
+  font-size: 11px;
+  line-height: 1;
+  padding-bottom: 1px;
+  color: var(--ink-muted);
+}
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.tab:active:not(:disabled),
+.layout-list button:active:not(:disabled) {
+  transform: none;
+}
+.tab-line {
+  position: absolute;
+  top: -1px;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+  transition:
+    transform 0.25s var(--ease-app),
+    width 0.25s var(--ease-app);
+}
+
+.tool-keys {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 88px);
+  justify-content: center;
+  gap: 6px;
+  height: 62px;
+  position: relative;
+}
+.tool-key {
+  height: 62px;
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 1px var(--line) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 2px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.12s var(--ease-app);
+}
+.tool-key-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  line-height: 1;
+}
+.tool-key b {
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.tool-key small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tool-key small:empty {
+  display: none;
+}
+.tool-key:has(small:empty) {
+  padding-bottom: 0;
+}
+.tool-key small[data-changed] {
+  color: var(--brand);
+  font-weight: 500;
+}
+/* Six keys must still fit on a narrow phone. */
+.tool-keys:has(.tool-key:nth-of-type(6)) {
+  gap: 2px;
+}
+.tool-keys:has(.tool-key:nth-of-type(6)) .tool-key {
+  padding: 0;
+}
+.tool-keys:has(.tool-key:nth-of-type(6)) .tool-key b {
+  font-size: 10.5px;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 370px) {
+  .tool-keys:has(.tool-key:nth-of-type(6)) .tool-key b {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+}
+.tool-key[aria-pressed='true'] {
+  background: var(--surface-pressed);
+}
+
+.layout-list {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: 126px;
+  align-items: flex-start;
+  padding-right: 24px;
+  /* The fade shows that there are more Layouts. */
+  mask: linear-gradient(90deg, #000 88%, transparent);
+}
+.layout-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* The fade at both ends of a Ruler. */
+.ruler-fade {
+  mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.number-pad-closing > * {
+  opacity: 0;
+  transition: opacity 0.14s;
+  pointer-events: none;
+}
+
+/* The shape that slides under or around the pressed choice. */
+.selection-highlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    transform 0.24s var(--ease-app),
+    width 0.24s var(--ease-app),
+    height 0.24s var(--ease-app),
+    opacity 0.15s;
+}
+.selection-highlight[data-shape='key'] {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1.5px var(--brand) inset;
+  z-index: 2;
+}
+.selection-highlight[data-shape='outline'] {
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--ink) inset;
+  z-index: 2;
+}
+.selection-highlight[data-shape='fill'] {
+  border-radius: 10px;
+  background: var(--surface-pressed);
+  z-index: 0;
+}
+.selection-highlight[data-shape='swatch'] {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--brand);
+  z-index: 2;
+}
+.selection-highlight[data-shape='tab'] {
+  display: none;
+}
+
+.swatch {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line) inset;
+  position: relative;
+}
+/* The dot on a Photo that is in a Cell. */
+[data-used]::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 1.5px #fff;
+}
+/* The picture on an Align button: --x and --y are the column and row of its dot. */
+.align-dot {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px var(--ink-muted) inset;
+}
+.align-dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--brand);
+  left: calc(var(--x) * 6px);
+  top: calc(var(--y) * 6px);
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s var(--ease-app);
+}
+[aria-checked='true'] .switch::after {
+  transform: translateX(18px);
+}
+.steps {
+  counter-reset: step;
+}
+.steps li {
+  margin: 3px 0;
+  margin: 3px 0;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  font: 600 12px/24px var(--font-mono);
+  text-align: center;
+  border-radius: 50%;
+  background: var(--surface-pressed);
+  height: 24px;
+}
+
+.sheet-box {
+  position: relative;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.05),
+    0 16px 32px -16px rgba(50, 30, 10, 0.5);
+}
+.sheet-box[data-dropping] {
+  outline: 2px dashed var(--brand);
+  outline-offset: 6px;
+}
+/* A file input that lies invisible over what the user taps. */
+.overlay-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+  border-radius: inherit;
+  margin: 0;
+  padding: 0;
+}
+/* The one that buttons open. photoPicker.ts moves it under the finger. */
+.file-input {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+  background: none;
+}
+.empty-add {
+  position: relative;
+  pointer-events: auto;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+}
+.hold-button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    opacity 0.2s,
+    transform 0.12s var(--ease-app);
+}
+.hold-button:disabled {
+  opacity: 0.35;
+}
+
+/* Radix puts the menu in a box that it moves. Menu.tsx places the menu itself. */
+[data-radix-popper-content-wrapper] {
+  position: static !important;
+  transform: none !important;
+}
+
+.fade-in {
+  animation: fu 0.2s var(--ease-app);
+}
+@keyframes fu {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes pu {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes bl {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes sp {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes popo {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes fi {
+  from {
+    background: transparent;
+  }
+}
+@keyframes fo {
+  to {
+    background: transparent;
+  }
+}
+@keyframes dn2 {
+  to {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .top {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+    transition: opacity 0.25s var(--ease-app);
+  }
+  .stage {
+    grid-row: 2;
+    padding: 24px;
+  }
+  .rail {
+    grid-row: 2;
+    grid-column: 2;
+    border-left: 1px solid var(--line);
+    background: var(--surface-raised);
+    overflow: auto;
+    padding-bottom: 16px;
+    transition: opacity 0.25s var(--ease-app);
+  }
+  .rail .tabs {
+    order: -1;
+    margin: 0 0 12px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .tab-line {
+    top: auto;
+    bottom: -1px;
+  }
+  .rail .strip {
+    order: 3;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
+  .tool-key {
+    background: var(--surface);
+  }
+  .layout-list {
+    flex-wrap: wrap;
+    height: auto;
+    mask: none;
+    padding: 4px 0;
+  }
+}
+
+/* A phone: two thin columns beside the Sheet, and the tools below it. */
+@media (max-width: 1023px) {
+  body {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background-color: var(--stage);
+    background-image:
+      linear-gradient(
+        light-dark(rgba(120, 100, 70, 0.1), rgba(255, 255, 255, 0.04)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        light-dark(rgba(120, 100, 70, 0.1), rgba(255, 255, 255, 0.04)) 1px,
+        transparent 1px
+      );
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  html:not(.multi) body {
+    grid-template-columns: 0 minmax(0, 1fr) 56px;
+  }
+  .rail {
+    display: contents;
+  }
+  .top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    z-index: 6;
+    background: none;
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 20px 16px 16px;
+    background: none;
+  }
+  html:not(.multi) .stage {
+    padding-left: 24px;
+  }
+  .strip {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 0;
+    padding-top: 12px;
+  }
+  .tabs {
+    grid-column: 3;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    border: 0;
+    margin: 0;
+    padding: 12px 0 8px;
+    background: transparent;
+    gap: 4px;
+  }
+  .tab {
+    height: 56px;
+    width: 52px;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .tab-line {
+    display: none;
+  }
+  .selection-highlight[data-shape='tab'] {
+    display: block;
+    border-radius: 12px;
+    background: var(--surface-pressed);
+    z-index: 0;
+  }
+  .tabs[data-dim='true'] .selection-highlight {
+    opacity: 0.4;
+  }
+  .tools {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: none;
+    padding: 0 max(16px, calc((100% - 568px) / 2))
+      calc(env(safe-area-inset-bottom) + 6px);
+    background: var(--surface);
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  .grab {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 24px;
+    color: var(--ink-muted);
+    touch-action: none;
+    margin-bottom: 2px;
+  }
+  .grab svg.lucide {
+    transition: transform 0.24s var(--ease-app);
+  }
+  .collapsed .grab svg.lucide {
+    transform: rotate(180deg);
+  }
+  .collapsed [data-tool-keys],
+  .collapsed [data-tool-panel] {
+    display: none;
+  }
+  .collapsed .grab {
+    height: 32px;
+    margin: 0;
+  }
+  .tool-key {
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+    z-index: 1;
+    transition:
+      color 0.2s var(--ease-app),
+      transform 0.12s var(--ease-app);
+  }
+  .tool-key[aria-pressed='true'] {
+    background: transparent;
+    color: var(--surface);
+  }
+  .tool-key[aria-pressed='true'] small {
+    color: var(--surface);
+    opacity: 0.75;
+  }
+  .tool-key[aria-pressed='true'] small[data-changed] {
+    color: light-dark(#ffb4a1, #b3301c);
+    opacity: 1;
+  }
+  .selection-highlight[data-shape='key'] {
+    background: var(--ink);
+    box-shadow: none;
+    z-index: 0;
+    border-radius: 10px;
+  }
+  .top-side,
+  .strip,
+  .tabs,
+  .tools,
+  .top {
+    transition:
+      opacity 0.25s var(--ease-app),
+      transform 0.25s var(--ease-app);
+  }
+}

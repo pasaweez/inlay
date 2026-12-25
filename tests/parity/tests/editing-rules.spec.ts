@@ -13,11 +13,8 @@ import {
 import { openTemplates, useTemplate } from '../harness/templates.ts';
 import { expect, test } from '../harness/test.ts';
 
-const transform = ({
-  photoNumber,
-  photoFileName: _photoFileName,
-  ...rest
-}: CellState) => (photoNumber === null ? null : rest);
+const transform = ({ photoNumber, ...rest }: CellState) =>
+  photoNumber === null ? null : rest;
 const transforms = async (app: InlayApp) => (await app.cells()).map(transform);
 const isFilled = async (app: InlayApp) =>
   (await app.cells()).map((cell) => cell.photoNumber !== null);

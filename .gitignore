@@ -4,6 +4,7 @@
 CLAUDE.local.md
 scratch/
 node_modules/
+dist/
 tests/parity/cdn-cache/
 tests/parity/browsers/
 tests/parity/browser-home/

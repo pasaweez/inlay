@@ -11,12 +11,14 @@
     "singleQuote": true
   },
   "scripts": {
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm build && pnpm test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "oxlint --disable-nested-config",
+    "lint": "oxlint --disable-nested-config && node apps/web/scripts/check-imports.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm --filter @inlay/parity test"
+    "test": "pnpm --filter @inlay/parity test",
+    "build": "pnpm --filter @inlay/web build",
+    "test:unit": "pnpm --filter @inlay/web test"
   },
   "devDependencies": {
     "oxlint": "1.98.0",

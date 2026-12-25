@@ -8,12 +8,15 @@ Status: the app (v5.9) started as a Claude artifact. It is now built in public h
 
 ## Run it
 
-Open `index.html` in a browser. There is no build step. Fonts, icons, and JSZip load from public CDNs, so the first load needs a network.
+```sh
+pnpm install
+pnpm --filter @inlay/web dev
+```
+
+`index.html` in the root is the old one-file app. The tests compare the new app with it.
 
 ## Known problems
 
-- **Save file** works only inside Claude. In a normal browser, use **Open image** and save from there.
-- **Save file** can export a blank sheet.
 - The margin − and + buttons are wrong on sheets that are not 4×6.
 - The Photos tab cannot select a slot.
 - It does not work offline yet. It needs a manifest, app icons, and a service worker.
@@ -22,7 +25,9 @@ Open `index.html` in a browser. There is no build step. Fonts, icons, and JSZip 
 
 | Path | What |
 |---|---|
-| `index.html` | The whole app: HTML, CSS, and JavaScript |
+| `apps/web/` | The app: React, TypeScript, Tailwind |
+| `tests/parity/` | Tests that compare the new app with the old one |
+| `index.html` | The old app (v5.9) in one file |
 | `specs/inlay/spec.html` | Product spec 1.2 (Thai) |
 | `specs/inlay/spec-v1.md` | First spec, with the design history (Thai) |
 | `specs/inlay/style-preview.html` | Early style preview |

@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "oxc", "unicorn", "import"],
+  "plugins": ["typescript", "oxc", "unicorn", "import", "react", "jsx-a11y"],
   "options": {
     "typeAware": true
   },
@@ -30,5 +30,18 @@
     "prefer-const": "error",
     "preserve-caught-error": "error",
     "complexity": ["warn", 15]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["apps/web/**"],
+      "rules": {
+        "max-lines-per-function": [
+          "warn",
+          {
+            "max": 60
+          }
+        ]
+      }
+    }
+  ]
 }

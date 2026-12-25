@@ -2,9 +2,9 @@
 
 The modules of `apps/web/src`, their public functions, and who owns what. The words come from [CONTEXT.md](CONTEXT.md). The plan is in [specs/react-migration/spec.md](../specs/react-migration/spec.md). Old names are in [legacy-names.md](legacy-names.md). Line numbers point to `index.html` (v5.9).
 
-Status: design for step 2 of the plan. No code exists yet. The store is chosen, see [The store experiment](#the-store-experiment).
+Status: step 3 of the plan. The signatures are in the code, `domain/` is written in full, and the rest are stubs that throw "not implemented". The store is chosen, see [The store experiment](#the-store-experiment).
 
-**After step 3 of the plan the signatures live in the code.** Step 3 copies each signature block into its file. The same pull request deletes the blocks here. This document then keeps only the text about them, so that the two cannot disagree.
+**The signatures live in the code.** This document keeps only the text about them, so that the two cannot disagree.
 
 ## The main ideas
 
@@ -31,7 +31,7 @@ apps/web/src/
   styles.css   lane d     Tailwind, theme tokens, the plain CSS that stays
 ```
 
-A lane changes only its own folders. The files in `domain/` and the signatures below are the contract. No lane changes them alone. To let the lanes compile from the first day, step 3 of the plan adds each file that has a signature block below, with a body that throws "not implemented". It writes the files in `domain/` in full, because no lane owns them. A file with no signature block is private to its lane.
+A lane changes only its own folders. The files in `domain/` and the signatures in the files linked below are the contract. No lane changes them alone. A file that is not linked below is private to its lane.
 
 Lane d builds against the `Editor` interface. It needs no finished code of lane c: a small fake `Editor` with a real store state is enough for the look, the menus, and the dialogs.
 
@@ -48,7 +48,7 @@ Lane d builds against the `Editor` interface. It needs no finished code of lane 
 | `testing` | all, but not `ui` |
 | `main.tsx` | `ui`, `editor`, `testing`, `styles.css` |
 
-React is allowed in `ui`, in `main.tsx`, and in the one hook file `editor/useEditor.ts`. No other folder imports React.
+React is allowed in `ui`, in `main.tsx`, and in the one hook file `editor/useEditor.ts`. No other folder imports React. `pnpm lint` checks this table with [check-imports.ts](../apps/web/scripts/check-imports.ts).
 
 ### Files of each lane
 
@@ -134,160 +134,13 @@ Rules 1 and 2 look like bugs. We keep them until parity is proven. Then one pull
 
 ## Contract: domain
 
-```ts
-// domain/types.ts
-export type PhotoId = string;
-export type SheetId = string;
-export type TemplateId = string;
+Signatures: [`domain/types.ts`](../apps/web/src/domain/types.ts).
 
-export type LayoutId =
-  | 'g4' | 'one' | 'v2' | 'h2' | 'v3' | 't12' | 't21' | 'v4'
-  | 'b13' | 'l13' | 'g6' | 'g8' | 'g9' | 'g12' | 'g16';
-export type PaperSizeId = '4x6in' | '5x7in' | '6x8in' | '8x10in' | '6x6in' | 'a4' | 'story';
-export type FitMode = 'fill' | 'fit';
-export type RotationDeg = 0 | 90 | 180 | 270;
+Signatures: [`domain/catalog.ts`](../apps/web/src/domain/catalog.ts).
 
-export interface Sides<T> { top: T; right: T; bottom: T; left: T }
+Signatures: [`domain/paper.ts`](../apps/web/src/domain/paper.ts).
 
-/**
- * The type name gives the unit of all fields.
- * Nobody sets `unit`. It only makes the compiler refuse a rect or size of another unit.
- */
-export interface PointCanvasPx { x: number; y: number; readonly unit?: 'canvasPx' }
-export interface SizeCanvasPx { width: number; height: number; readonly unit?: 'canvasPx' }
-export interface RectCanvasPx { x: number; y: number; width: number; height: number; readonly unit?: 'canvasPx' }
-export interface SizePhotoPx { width: number; height: number; readonly unit?: 'photoPx' }
-export interface RectLayoutFraction { x: number; y: number; width: number; height: number; readonly unit?: 'layoutFraction' }
-/** All four fields count in sheet widths, also y and height. */
-export interface RectSheetWidthFraction { x: number; y: number; width: number; height: number; readonly unit?: 'sheetWidthFraction' }
-
-export interface PhotoTransform {
-  offsetXCellFraction: number;
-  offsetYCellFraction: number;
-  zoomRatio: number;
-  rotationDeg: RotationDeg;
-  isFlippedHorizontally: boolean;
-  isFlippedVertically: boolean;
-  fitMode: FitMode;
-}
-export interface Cell extends PhotoTransform { photoId: PhotoId | null }
-export interface Sheet { id: SheetId; layoutId: LayoutId; cells: readonly Cell[] }
-
-export interface SheetStyle {
-  paperSizeId: PaperSizeId;
-  isLandscape: boolean;
-  marginPercent: Sides<number>;
-  spacingPercent: number;
-  cornerRadiusPercent: number;
-  backgroundColor: string;
-  defaultFitMode: FitMode;
-  isBorderlessPrint: boolean;
-}
-export type AdjustmentId = 'contrast' | 'brightness' | 'blackPoint' | 'saturation' | 'warmth' | 'tint';
-/** Each level goes from -100 to 100. It has no unit. */
-export type Adjustments = Readonly<Record<AdjustmentId, number>>;
-
-export interface Project {
-  sheets: readonly Sheet[];
-  currentSheetIndex: number;
-  sheetStyle: SheetStyle;
-  adjustments: Adjustments;
-}
-
-export interface Photo {
-  id: PhotoId;
-  fileName: string;
-  status: 'loading' | 'ready';
-  /** null while the file loads. The file itself can be some pixels larger. All geometry uses this size. */
-  sizePhotoPx: SizePhotoPx | null;
-  /** null while the file loads, or when only the thumbnail survived. */
-  file: Blob | null;
-  thumbnailUrl: string | null;
-}
-/** Gives drawing code a picture for a Photo: preview, thumbnail, or full size. */
-export interface PhotoSource {
-  getPhoto(photoId: PhotoId): Photo | undefined;
-  getImage(photoId: PhotoId): CanvasImageSource | null;
-}
-
-export interface EdgeAllowance { sidesMm: Sides<number>; isMeasured: boolean }
-
-export interface Template {
-  id: TemplateId;
-  name: string;
-  layoutId: LayoutId;
-  sheetStyle: SheetStyle;
-  adjustments: Adjustments;
-  /**
-   * Empty in both Built-in Templates. Then each Cell gets the Fit Mode of the Template.
-   * A Cell whose Fit Mode changes also goes back to Zoom 1 and Offset 0. The rest stays.
-   */
-  photoTransforms: readonly PhotoTransform[];
-  isBuiltIn: boolean;
-  isEdited: boolean;
-  /** ISO 8601. Never shown. Kept so that a save does not lose it. null in the original Built-in Templates. */
-  updatedAt: string | null;
-}
-```
-
-```ts
-// domain/catalog.ts
-import type { AdjustmentId, Adjustments, EdgeAllowance, LayoutId, PaperSizeId, RectLayoutFraction, SheetStyle, Template } from './types';
-
-export interface Layout { id: LayoutId; name: string; cellRectsLayoutFraction: readonly RectLayoutFraction[] }
-export interface PaperSize {
-  id: PaperSizeId;
-  ratioLabel: string;
-  name: string;
-  portraitWidthMm: number;
-  portraitHeightMm: number;
-  /** Only Story has it. Other papers get their pixels from the dpi. */
-  portraitExportWidthCanvasPx: number | null;
-}
-export const LAYOUTS: readonly Layout[];
-export const PAPER_SIZES: readonly PaperSize[];
-/** An unknown id gives "Grid of 4". */
-export function getLayout(layoutId: LayoutId): Layout;
-export const ADJUSTMENT_IDS: readonly AdjustmentId[];
-export const NEUTRAL_ADJUSTMENTS: Adjustments;
-export const NEW_PROJECT_SHEET_STYLE: SheetStyle;
-export const BUILT_IN_TEMPLATES: readonly Template[];
-export const STANDARD_EDGE_ALLOWANCE: EdgeAllowance;
-export const MAX_SHEET_COUNT: number;
-export const MAX_PHOTO_SIDE_PHOTO_PX: number;
-```
-
-```ts
-// domain/paper.ts
-import type { PaperSizeId, SheetStyle } from './types';
-import type { PaperSize } from './catalog';
-
-type Paper = Pick<SheetStyle, 'paperSizeId' | 'isLandscape'>;
-/** An unknown id gives 4x6 in. */
-export function getPaperSize(paperSizeId: PaperSizeId): PaperSize;
-export function getPaperWidthMm(paper: Paper): number;
-export function getHeightToWidthRatio(paper: Paper): number;
-export function sheetPercentToMm(valuePercent: number, paperWidthMm: number): number;
-export function mmToSheetPercent(valueMm: number, paperWidthMm: number): number;
-```
-
-```ts
-// domain/project.ts
-import type { Cell, FitMode, LayoutId, PhotoTransform, Project, Sheet } from './types';
-
-export function createId(prefix: 's' | 'i' | 't'): string;
-export function createProject(): Project;
-export function createSheet(layoutId: LayoutId, fitMode: FitMode): Sheet;
-/** An empty Cell with Zoom 1, Offset 0, no rotation, and no flips. */
-export function createCell(fitMode: FitMode): Cell;
-/** Removes the Photo. Keeps only the Fit Mode of the Cell. */
-export function emptyCell(cell: Cell): Cell;
-export function getPhotoTransform(cell: Cell): PhotoTransform;
-/** Moves the filled Cells, in order, to the front of a new Layout. Extra Photos drop out. */
-export function refillLayout(cells: readonly Cell[], layoutId: LayoutId, fitMode: FitMode): readonly Cell[];
-export function hasPhotos(sheet: Sheet): boolean;
-export function getCurrentSheet(project: Project): Sheet;
-```
+Signatures: [`domain/project.ts`](../apps/web/src/domain/project.ts).
 
 `domain/numbers.ts` has `clampNumber(value, min, max)`. Nothing else goes there without a second user.
 
@@ -297,357 +150,63 @@ export function getCurrentSheet(project: Project): Sheet;
 
 Pure functions. No canvas, no browser, no React. Unit tests with Vitest.
 
-```ts
-// geometry/sheetGeometry.ts
-import type { EdgeAllowance, LayoutId, PointCanvasPx, RectCanvasPx, SheetStyle, Sides, SizeCanvasPx } from '../domain/types';
+Signatures: [`geometry/sheetGeometry.ts`](../apps/web/src/geometry/sheetGeometry.ts).
 
-export interface CellRect extends RectCanvasPx {
-  /** Set only for Borderless Print, when the Cell touches the sheet edge. */
-  coverRect: RectCanvasPx | null;
-  sheetEdgesTouched: Sides<boolean>;
-}
+Signatures: [`geometry/photoGeometry.ts`](../apps/web/src/geometry/photoGeometry.ts).
 
-export function getCellRects(
-  canvasSize: SizeCanvasPx, layoutId: LayoutId, sheetStyle: SheetStyle, edgeAllowance: EdgeAllowance,
-): readonly CellRect[];
-/** null when the Sheet does not print borderless. */
-export function getPrintArea(
-  canvasSize: SizeCanvasPx, sheetStyle: SheetStyle, edgeAllowance: EdgeAllowance,
-): RectCanvasPx | null;
-export function getCellIndexAtPoint(cellRects: readonly CellRect[], point: PointCanvasPx): number | null;
-```
-
-```ts
-// geometry/photoGeometry.ts
-import type { PhotoSource, PhotoTransform, Sheet, SizePhotoPx } from '../domain/types';
-import type { CellRect } from './sheetGeometry';
-
-export interface PhotoMeasure {
-  canvasPxPerPhotoPx: number;
-  offsetLimitXCellFraction: number;
-  offsetLimitYCellFraction: number;
-  isAtLeastCellWidth: boolean;
-  isAtLeastCellHeight: boolean;
-  /** Draw Scale in Fill divided by Draw Scale in Fit. 1 means both look the same. */
-  fillToFitRatio: number;
-}
-export type AlignTarget =
-  | 'topLeft' | 'top' | 'topRight' | 'left' | 'center' | 'right'
-  | 'bottomLeft' | 'bottom' | 'bottomRight' | 'centerHorizontally' | 'centerVertically';
-
-export function measurePhotoInCell(photoSize: SizePhotoPx, transform: PhotoTransform, cellRect: CellRect): PhotoMeasure;
-export function clampOffset(transform: PhotoTransform, measure: PhotoMeasure): PhotoTransform;
-/** Returns the same Sheet object when nothing changed. Skips Photos with no size yet. */
-export function clampSheetOffsets(sheet: Sheet, cellRects: readonly CellRect[], photos: PhotoSource): Sheet;
-export function getAlignedTransform(transform: PhotoTransform, measure: PhotoMeasure, target: AlignTarget): PhotoTransform;
-```
-
-```ts
-// geometry/snapping.ts
-import type { PointCanvasPx } from '../domain/types';
-import type { CellRect } from './sheetGeometry';
-import type { PhotoMeasure } from './photoGeometry';
-
-export interface SnapGuide { axis: 'x' | 'y'; positionCanvasPx: number }
-export interface OffsetSnap {
-  offsetXCellFraction: number;
-  offsetYCellFraction: number;
-  guides: readonly SnapGuide[];
-}
-export function snapOffset(input: {
-  rawOffsetXCellFraction: number;
-  rawOffsetYCellFraction: number;
-  measure: PhotoMeasure;
-  cellRect: CellRect;
-  snapDistanceCanvasPx: number;
-}): OffsetSnap;
-export function snapZoom(zoomRatio: number): number;
-/** Gives the Stretch for "raw Offset minus shown Offset". This is not 0 inside a Snap either. */
-export function getOffsetStretchCellFraction(rawMinusShownCellFraction: number): number;
-/** Only for a raw Zoom below 1. A raw Zoom above 6 has no Stretch. */
-export function getStretchedZoomRatio(rawZoomRatio: number): number;
-export function getDistanceCanvasPx(a: PointCanvasPx, b: PointCanvasPx): number;
-```
+Signatures: [`geometry/snapping.ts`](../apps/web/src/geometry/snapping.ts).
 
 ### drawing
 
-```ts
-// drawing/drawSheet.ts
-import type { Adjustments, EdgeAllowance, PhotoSource, RectCanvasPx, Sheet, SheetStyle } from '../domain/types';
+Signatures: [`drawing/drawSheet.ts`](../apps/web/src/drawing/drawSheet.ts).
 
-export interface SheetDrawInput {
-  sheet: Sheet;
-  sheetStyle: SheetStyle;
-  adjustments: Adjustments;
-  edgeAllowance: EdgeAllowance;
-  photos: PhotoSource;
-}
-/** Draws a finished Sheet: thumbnail or export. Returns the Sheet with the Offsets it drew. */
-export function drawSheet(canvas: HTMLCanvasElement, input: SheetDrawInput, printArea: RectCanvasPx | null): Sheet;
-```
+Signatures: [`drawing/adjustPixels.ts`](../apps/web/src/drawing/adjustPixels.ts).
 
-```ts
-// drawing/adjustPixels.ts
-import type { Adjustments } from '../domain/types';
-/** Changes the pixels of the canvas in place. Does nothing when every level is 0. */
-export function adjustPixels(context: CanvasRenderingContext2D, adjustments: Adjustments): void;
-```
-
-```ts
-// drawing/cellAnimations.ts
-import type { PhotoId, PhotoTransform, RectSheetWidthFraction, SheetId } from '../domain/types';
-
-export interface CellAnimations {
-  moveCell(sheetId: SheetId, cellIndex: number, fromRect: RectSheetWidthFraction, durationMs: number): void;
-  fadeInCell(sheetId: SheetId, cellIndex: number, durationMs: number): void;
-  /** The Cell stays hidden until markPhotoReady() is called for the Photo. */
-  fadeInCellWhenPhotoReady(sheetId: SheetId, cellIndex: number, photoId: PhotoId, durationMs: number): void;
-  markPhotoReady(photoId: PhotoId): void;
-  changePhotoTransform(sheetId: SheetId, cellIndex: number, from: PhotoTransform, durationMs: number): void;
-  clear(): void;
-}
-export function createCellAnimations(): CellAnimations;
-```
+Signatures: [`drawing/cellAnimations.ts`](../apps/web/src/drawing/cellAnimations.ts).
 
 The Preview reads the running animations through functions that only `drawing/` uses. A move and a fade of one Cell share one place, so the new one replaces the old one. A change of a Photo Transform has its own place.
 
-```ts
-// drawing/sheetPreview.ts
-import type { Sheet, SizeCanvasPx } from '../domain/types';
-import type { SnapGuide } from '../geometry/snapping';
-import type { CellAnimations } from './cellAnimations';
-import type { SheetDrawInput } from './drawSheet';
+Signatures: [`drawing/sheetPreview.ts`](../apps/web/src/drawing/sheetPreview.ts).
 
-/** Only drawn. Never saved. */
-export interface Stretch {
-  cellIndex: number;
-  /** Added to the saved Offset. */
-  offsetXCellFraction: number;
-  /** Added to the saved Offset. */
-  offsetYCellFraction: number;
-  /** Drawn in place of the saved Zoom. null: the Zoom is not stretched. */
-  zoomRatio: number | null;
-}
-export interface GestureOverlay {
-  stretch: Stretch | null;
-  snapGuides: readonly SnapGuide[];
-  snapGuidesShownAtMs: number;
-}
-export interface PreviewScene extends SheetDrawInput {
-  selectedCellIndex: number | null;
-  selectedAtMs: number;
-  isSwapMode: boolean;
-  isShowingOriginal: boolean;
-  gestureOverlay: GestureOverlay;
-}
-export interface SheetPreview {
-  /** Many calls before the next animation frame make one draw. */
-  requestDraw(): void;
-  startCrossfade(durationMs: number): void;
-  /** A new size draws and clamps at once, because a canvas is empty after a size change. The same size only asks for a draw. */
-  setCanvasSize(size: SizeCanvasPx): void;
-  getCanvasSize(): SizeCanvasPx;
-  destroy(): void;
-}
-export function createSheetPreview(options: {
-  canvas: HTMLCanvasElement;
-  animations: CellAnimations;
-  getScene: () => PreviewScene;
-  onSheetClamped: (drawnSheet: Sheet, clampedSheet: Sheet) => void;
-}): SheetPreview;
-```
-
-`drawing/motion.ts` has `isMotionReduced(): boolean` and `easeOutCubic(progressRatio: number): number`.
+Signatures: [`drawing/motion.ts`](../apps/web/src/drawing/motion.ts).
 
 ### export
 
-```ts
-// export/exportSheet.ts
-import type { Project, PhotoSource, Sheet, SheetStyle } from '../domain/types';
-import type { SheetDrawInput } from '../drawing/drawSheet';
+Signatures: [`export/exportSheet.ts`](../apps/web/src/export/exportSheet.ts).
 
-export type ExportFormat = 'jpg' | 'png';
-export interface ExportSize { widthCanvasPx: number; heightCanvasPx: number; fileDpi: 300 | 600; label: string }
-export interface ExportSettings { size: ExportSize; format: ExportFormat }
+Signatures: [`export/saveFile.ts`](../apps/web/src/export/saveFile.ts).
 
-/** Two sizes: Standard or 300 dpi, and Double or 600 dpi. */
-export function getExportSizes(sheetStyle: SheetStyle): readonly [ExportSize, ExportSize];
-/** Sheets with at least one loaded Photo. */
-export function getExportableSheets(project: Project, photos: PhotoSource): readonly Sheet[];
-/** JPEG quality is 0.95. input.photos must give full-size images. The caller writes clampedSheet to the store. */
-export function exportSheet(input: SheetDrawInput, settings: ExportSettings): Promise<{ file: Blob; clampedSheet: Sheet }>;
-export function setJpegDpi(jpegFile: Blob, dpi: number): Promise<Blob>;
-```
-
-```ts
-// export/saveFile.ts
-import type { ExportFormat } from './exportSheet';
-
-/** Starts a normal browser download. The browser does not tell the page if the user canceled it. */
-export function saveFile(file: Blob, fileName: string): void;
-export function canShareFiles(): boolean;
-/** Must be called directly from a tap. */
-export function shareFiles(files: readonly File[]): Promise<'shared' | 'canceled' | 'failed'>;
-export function createZipFile(files: ReadonlyMap<string, Blob>): Promise<Blob>;
-/** inlay-YYYYMMDD-HHMM.jpg, or inlay-YYYYMMDD-HHMM-01.jpg with a number. */
-export function getExportFileName(date: Date, format: ExportFormat | 'zip', sheetNumber?: number): string;
-/** inlay-01.jpg. The files inside a ZIP have no date. */
-export function getZipEntryName(format: ExportFormat, sheetNumber: number): string;
-```
-
-```ts
-// export/testSheets.ts
-import type { Adjustments } from '../domain/types';
-export function createEdgeTestSheet(): Promise<Blob>;
-export function createColorTestSheet(templateName: string, adjustments: Adjustments, date: Date): Promise<Blob>;
-```
+Signatures: [`export/testSheets.ts`](../apps/web/src/export/testSheets.ts).
 
 ## Lane b: storage, photos, templates
 
 ### storage
 
-```ts
-// storage/legacyFormat.ts
-import type { EdgeAllowance, Project, SheetStyle, Template } from '../domain/types';
+Signatures: [`storage/legacyFormat.ts`](../apps/web/src/storage/legacyFormat.ts).
 
-/** The only file that knows ox, s, fx, m, gap, bl and the other old names. Reads every old format. */
-export function readSavedProject(saved: unknown): Project | null;
-export function toSavedProject(project: Project): unknown;
-export function readSavedSheetStyle(saved: unknown): SheetStyle;
-/** null when the name is not text or the Layout is unknown. */
-export function readSavedTemplate(saved: unknown): Template | null;
-export function toSavedTemplate(template: Template): unknown;
-export function readSavedEdgeAllowance(saved: unknown): EdgeAllowance;
-export function toSavedEdgeAllowance(edgeAllowance: EdgeAllowance, measuredAt: Date): unknown;
-```
+Signatures: [`storage/projectStorage.ts`](../apps/web/src/storage/projectStorage.ts).
 
-```ts
-// storage/projectStorage.ts
-import type { Photo, Project } from '../domain/types';
+Signatures: [`storage/autosave.ts`](../apps/web/src/storage/autosave.ts).
 
-export interface ProjectStorage {
-  loadProject(): Promise<Project | null>;
-  saveProject(project: Project): Promise<void>;
-  /** Also saves each old Blob record again as ArrayBuffer. No caller can see which ones they were. */
-  loadPhotos(): Promise<readonly Photo[]>;
-  savePhoto(photo: Photo): Promise<void>;
-  clear(): Promise<void>;
-}
-/** Always resolves. Without IndexedDB, loads give nothing and saves do nothing. */
-export function openProjectStorage(): Promise<ProjectStorage>;
-```
-
-```ts
-// storage/autosave.ts
-import type { Project } from '../domain/types';
-
-export interface Autosave { schedule(): void; cancel(): void }
-/** Reads the Project when the delay ends, not when schedule() is called. */
-export function createAutosave(options: {
-  getProject: () => Project;
-  saveProject: (project: Project) => Promise<void>;
-  onFirstFailure: () => void;
-}): Autosave;
-```
-
-```ts
-// storage/settings.ts
-import type { EdgeAllowance, Template } from '../domain/types';
-
-export function loadEdgeAllowance(): EdgeAllowance;
-export function saveEdgeAllowance(edgeAllowance: EdgeAllowance): boolean;
-export function loadIsToolbarCollapsed(): boolean;
-export function saveIsToolbarCollapsed(isCollapsed: boolean): void;
-/** True only the first time in this browser. */
-export function claimDragHint(): boolean;
-export function loadUserTemplates(): readonly Template[];
-export function saveUserTemplates(templates: readonly Template[]): boolean;
-export function loadEditedBuiltInTemplates(): readonly Template[];
-export function saveEditedBuiltInTemplates(templates: readonly Template[]): boolean;
-```
+Signatures: [`storage/settings.ts`](../apps/web/src/storage/settings.ts).
 
 The save functions return `false` when the browser refuses. The caller shows the Toast.
 
 ### photos
 
-```ts
-// photos/photoLibrary.ts
-import type { Photo, PhotoId, PhotoSource } from '../domain/types';
-
-export interface PhotoLibrary {
-  getPhoto(photoId: PhotoId): Photo | undefined;
-  getReadyPhotos(): readonly Photo[];
-  /** Makes a Photo with status 'loading', so its Cell can be taken at once. */
-  reservePhoto(fileName: string): PhotoId;
-  /** Decodes, shrinks, and fills a reserved Photo. Rejects and removes it when the file is not readable. */
-  loadPhotoFile(photoId: PhotoId, file: File): Promise<Photo>;
-  /** Draws the four Samples and adds them to the Photo Library. It places none of them. */
-  createSamplePhotos(): Promise<readonly Photo[]>;
-  restorePhotos(photos: readonly Photo[]): void;
-  clear(): void;
-  /** Preview Bitmap, or the thumbnail until the bitmap is ready. */
-  previewSource: PhotoSource;
-  thumbnailSource: PhotoSource;
-  /** Decodes each file and resizes it to its sizePhotoPx. Call close() after the export to free memory. */
-  openFullSizeSource(photoIds: readonly PhotoId[]): Promise<PhotoSource & { close(): void }>;
-}
-export function createPhotoLibrary(options: {
-  /** A Photo was added, loaded, or removed, or a thumbnail is ready to draw. */
-  onPhotosChanged: () => void;
-  onPreviewBitmapReady: () => void;
-}): PhotoLibrary;
-```
+Signatures: [`photos/photoLibrary.ts`](../apps/web/src/photos/photoLibrary.ts).
 
 `createEditor` connects both callbacks. Each one asks for a draw of the Preview. `onPhotosChanged` also raises `photoLibraryRevision` in the store, so the Sheet Strip and the Photos tab know about it. After a reload the thumbnails are ready later than the Project, and nothing else tells the UI.
 
 `photos/photoFiles.ts` and `photos/samplePhotos.ts` are used only by the Photo Library. They have no public contract.
 
-```ts
-// photos/placePhotos.ts
-import type { PhotoId, Project, SheetId } from '../domain/types';
-
-export interface PlacedPhoto { photoId: PhotoId; sheetId: SheetId; cellIndex: number }
-export interface PlacePhotosResult {
-  project: Project;
-  placedPhotos: readonly PlacedPhoto[];
-  addedSheetCount: number;
-  /** Photos that found no Cell because the Project has 24 Sheets. */
-  unplacedPhotoCount: number;
-}
-/** Pure. The caller starts the fades and shows the Toast. */
-export function placePhotos(project: Project, photoIds: readonly PhotoId[], options: {
-  firstCellIndex: number;
-  isReplacingFirstCell: boolean;
-}): PlacePhotosResult;
-```
+Signatures: [`photos/placePhotos.ts`](../apps/web/src/photos/placePhotos.ts).
 
 ### templates
 
-```ts
-// templates/templateLibrary.ts
-import type { Template, TemplateId } from '../domain/types';
+Signatures: [`templates/templateLibrary.ts`](../apps/web/src/templates/templateLibrary.ts).
 
-export interface TemplateLibrary {
-  /** Built-in Templates first, edited ones in their edited form. */
-  getTemplates(): readonly Template[];
-  /** Adds, or replaces the one with the same id. Returns false when the browser refuses. */
-  saveTemplate(template: Template): boolean;
-  /** Deletes a user Template. A Built-in Template goes back to its original. */
-  removeTemplate(templateId: TemplateId): boolean;
-  /** Only the user's own Templates, in the old JSON format. */
-  createTemplatesFile(): Blob;
-  /** Rejects when the file holds no valid Template. */
-  importFile(file: File): Promise<{ importedCount: number }>;
-}
-export function createTemplateLibrary(): TemplateLibrary;
-```
-
-```ts
-// templates/applyTemplate.ts
-import type { Project, Template, TemplateId } from '../domain/types';
-export function createTemplate(name: string, project: Project, templateId?: TemplateId): Template;
-export function applyTemplateToProject(project: Project, template: Template): Project;
-```
+Signatures: [`templates/applyTemplate.ts`](../apps/web/src/templates/applyTemplate.ts).
 
 ## Lane c: store, actions, gestures
 
@@ -657,226 +216,23 @@ export function applyTemplateToProject(project: Project, template: Template): Pr
 
 The other modules see only this interface.
 
-```ts
-// editor/editorStore.ts
-import type { AdjustmentId, Project, Sheet } from '../domain/types';
+Signatures: [`editor/editorStore.ts`](../apps/web/src/editor/editorStore.ts).
 
-export type TabId = 'layout' | 'frame' | 'adjust' | 'photos';
-export type FrameToolId = 'margin' | 'spacing' | 'cornerRadius' | 'background';
-export type PhotoToolId = 'zoom' | 'fit' | 'center' | 'align';
-export type MarginSidesId = 'all' | 'topAndBottom' | 'leftAndRight' | 'top' | 'bottom' | 'left' | 'right';
-
-export interface EditorUiState {
-  activeTab: TabId;
-  frameTool: FrameToolId;
-  marginSides: MarginSidesId;
-  adjustmentTool: AdjustmentId;
-  photoTool: PhotoToolId;
-  selectedCellIndex: number | null;
-  selectedAtMs: number;
-  isEditingPhoto: boolean;
-  isSwapMode: boolean;
-  isShowingOriginal: boolean;
-  isToolbarCollapsed: boolean;
-  photosToLoadCount: number;
-  photosLoadedCount: number;
-  /** Goes up when Photos or thumbnails change. Only createEditor raises it. */
-  photoLibraryRevision: number;
-}
-export interface EditorState extends EditorUiState {
-  project: Project;
-  /** Goes up with each commit that adds a History Step, and with undo, redo, and openProject. */
-  commitCount: number;
-  canUndo: boolean;
-  canRedo: boolean;
-}
-export interface EditorStore {
-  /** The newest state, also in the middle of a drag. Never changed in place. */
-  getState(): EditorState;
-  subscribe(listener: () => void): () => void;
-  /** Changes the Project now. Undo does not know it until commitChange(). */
-  changeProject(change: (project: Project) => Project): void;
-  changeUi(changes: Partial<EditorUiState>): void;
-  /** Adds a History Step, unless the Project has equal content to the last step. A new object with the same values is equal. */
-  commitChange(): void;
-  /** Only editorActions calls undo() and redo(). The UI uses the actions, because they also resize. */
-  undo(): void;
-  redo(): void;
-  /** For New project. Clears the history, makes the first step, and calls onSaveNeeded. */
-  openProject(project: Project): void;
-  /** See "The offset clamp". No History Step, no Autosave. Ignored when drawnSheet is no longer in the Project. */
-  applyClampedSheet(drawnSheet: Sheet, clampedSheet: Sheet): void;
-}
-export function createEditorStore(options: {
-  /** Shown while the saved Project loads. It makes no History Step. */
-  initialProject: Project;
-  /** Called by a commit that added a step, and by undo, redo, and openProject. */
-  onSaveNeeded: () => void;
-}): EditorStore;
-```
-
-```ts
-// editor/useEditor.ts
-import type { Context } from 'react';
-import type { Editor } from './createEditor';
-import type { EditorState } from './editorStore';
-
-/** main.tsx gives the Editor object here. */
-export const EditorContext: Context<Editor | null>;
-/** Throws when there is no EditorContext around the component. */
-export function useEditor(): Editor;
-/** The only React hook for editor state. A component renders again only when the selected value changes. */
-export function useEditorState<Value>(select: (state: EditorState) => Value): Value;
-```
+Signatures: [`editor/useEditor.ts`](../apps/web/src/editor/useEditor.ts).
 
 `editor/projectChanges.ts` holds pure functions from Project to Project: change Layout, swap Cells, set Fit Mode for one or all, rotate, flip, add, duplicate, move, delete, and clear a Sheet, set Paper Size. They have no public contract outside `editor/`.
 
-```ts
-// editor/editorActions.ts
-import type { FitMode, LayoutId, PaperSizeId, PhotoId, Template, TemplateId } from '../domain/types';
-import type { AlignTarget } from '../geometry/photoGeometry';
+Signatures: [`editor/editorActions.ts`](../apps/web/src/editor/editorActions.ts).
 
-/**
- * What a user can do that needs more than one module.
- * Each one commits, except selectCell, goToSheet, undo, redo, setZoom, setIsShowingOriginal, and saveTemplateFromSheet.
- */
-export interface EditorActions {
-  /** Saves each Photo with savePhoto(). A cellIndex past the last Cell places on a new Sheet. */
-  addPhotos(files: readonly File[], target: { cellIndex: number; isReplacing: boolean }): Promise<void>;
-  /** Empties the Current Sheet, places the four Samples, and saves them. */
-  addSamplePhotos(): Promise<void>;
-  /** Puts a Photo from the Photo Library into the Selected Cell or the first empty Cell. */
-  placeLibraryPhoto(photoId: PhotoId): void;
-  removePhoto(cellIndex: number): void;
-  selectCell(cellIndex: number | null): void;
-  swapCells(firstCellIndex: number, secondCellIndex: number): void;
-  setLayout(layoutId: LayoutId): void;
-  setPaper(paper: { paperSizeId?: PaperSizeId; isLandscape?: boolean }): void;
-  setFitMode(cellIndex: number, fitMode: FitMode): void;
-  setFitModeForAllCells(fitMode: FitMode): void;
-  /** For the Zoom Ruler. Snaps and clamps. No commit: the Ruler commits when it stops. */
-  setZoom(zoomRatio: number): void;
-  alignPhoto(target: AlignTarget): void;
-  centerPhoto(): void;
-  rotatePhoto(): void;
-  flipPhoto(direction: 'horizontal' | 'vertical'): void;
-  /** Makes no History Step, but starts the Autosave. Plays the slide. */
-  goToSheet(sheetIndex: number): void;
-  addSheet(): void;
-  duplicateSheet(): void;
-  moveSheet(direction: 'left' | 'right'): void;
-  deleteSheet(): void;
-  clearSheet(): void;
-  applyTemplate(template: Template): void;
-  /** With templateId it replaces that Template. Returns false when the browser refuses. */
-  saveTemplateFromSheet(name: string, templateId?: TemplateId): boolean;
-  /** For the button and for the key. Starts a crossfade of 120 ms. */
-  setIsShowingOriginal(isShowing: boolean): void;
-  startNewProject(): Promise<void>;
-  undo(): void;
-  redo(): void;
-}
-```
+Signatures: [`editor/canvasGestures.ts`](../apps/web/src/editor/canvasGestures.ts).
 
-```ts
-// editor/canvasGestures.ts
-import type { EdgeAllowance, PhotoSource, PointCanvasPx } from '../domain/types';
-import type { CellAnimations } from '../drawing/cellAnimations';
-import type { GestureOverlay } from '../drawing/sheetPreview';
-import type { ToastAction } from './createEditor';
-import type { EditorActions } from './editorActions';
-import type { EditorStore } from './editorStore';
-
-export interface CanvasGestures { getOverlay(): GestureOverlay; destroy(): void }
-/** Adds plain DOM listeners, because React makes the wheel listener passive. */
-export function attachCanvasGestures(options: {
-  canvas: HTMLCanvasElement;
-  store: EditorStore;
-  actions: EditorActions;
-  photos: PhotoSource;
-  getEdgeAllowance: () => EdgeAllowance;
-  animations: CellAnimations;
-  requestDraw: () => void;
-  onEmptyCellTap: (cellIndex: number) => void;
-  showToast: (message: string, action?: ToastAction) => void;
-}): CanvasGestures;
-/** Also for files that the user drops on the Stage. */
-export function toCanvasPoint(canvas: HTMLCanvasElement, event: { clientX: number; clientY: number }): PointCanvasPx;
-```
-
-```ts
-// editor/keyboardShortcuts.ts
-import type { PhotoSource } from '../domain/types';
-import type { EditorActions } from './editorActions';
-import type { EditorStore } from './editorStore';
-
-/** Window listeners for \, F, Undo, Redo, and Escape. Returns the function that removes them. */
-export function attachKeyboardShortcuts(options: {
-  store: EditorStore;
-  actions: EditorActions;
-  photos: PhotoSource;
-  closeTopLayer: () => boolean;
-  hasOpenDialog: () => boolean;
-}): () => void;
-```
+Signatures: [`editor/keyboardShortcuts.ts`](../apps/web/src/editor/keyboardShortcuts.ts).
 
 **Escape has one owner: this file.** It calls `closeTopLayer()`. When that returns false, it clears the selection. `closeTopLayer()` closes one thing: the menu, or the Image Viewer, or the top Dialog. The Radix parts listen for Escape too, so each of them gets `onEscapeKeyDown={(event) => event.preventDefault()}`. Then one key press closes one thing.
 
 `editor/createEditor.ts` makes the objects of all lanes, connects them, and loads the saved Project. It is the only place that knows all modules.
 
-```ts
-// editor/createEditor.ts
-import type { EdgeAllowance, Sheet, SizeCanvasPx } from '../domain/types';
-import type { ExportSettings } from '../export/exportSheet';
-import type { PhotoLibrary } from '../photos/photoLibrary';
-import type { TemplateLibrary } from '../templates/templateLibrary';
-import type { EditorActions } from './editorActions';
-import type { EditorStore } from './editorStore';
-
-export interface ToastAction { label: string; run: () => void }
-/** What the Stage in ui/ gives to the editor. */
-export interface StageParts {
-  canvas: HTMLCanvasElement;
-  /**
-   * Sizes the box around the canvas to the window now, and returns the size the canvas must get.
-   * Reads the Paper Size from store.getState(), because React has not rendered yet.
-   * 'paperChange' also plays the short size animation.
-   */
-  resizeSheetToStage: (motion: 'none' | 'paperChange') => SizeCanvasPx;
-  playSheetSlide: (direction: 'toNext' | 'toPrevious') => void;
-  onEmptyCellTap: (cellIndex: number) => void;
-}
-export interface Editor {
-  store: EditorStore;
-  actions: EditorActions;
-  photoLibrary: PhotoLibrary;
-  templateLibrary: TemplateLibrary;
-  getEdgeAllowance(): EdgeAllowance;
-  /** Forgets the exported files and draws again. Returns false when the browser refuses. */
-  setEdgeAllowance(edgeAllowance: EdgeAllowance): boolean;
-  /** Starts the Preview and the gestures. Returns the function that stops them. */
-  attachStage(stage: StageParts): () => void;
-  /** Calls resizeSheetToStage() and gives the result to the Preview. For the ResizeObserver. The actions use it too. */
-  resizeStage(): void;
-  /** Size of the preview canvas. 0 × 0 before attachStage(). */
-  getCanvasSize(): SizeCanvasPx;
-  /** How many Guides the gesture on the canvas shows now. For the test hook. */
-  getSnapGuideCount(): number;
-  /** Asks for a new draw of the Preview. */
-  requestDraw(): void;
-  startCrossfade(durationMs: number): void;
-  /** Exports the Sheet, or gives the file from before when nothing changed. */
-  getExportedFile(sheet: Sheet, settings: ExportSettings): Promise<Blob>;
-}
-/** Returns at once with an empty Project. The saved one shows when it is loaded. */
-export function createEditor(options: {
-  showToast: (message: string, action?: ToastAction) => void;
-  /** Closes the menu, or the Image Viewer, or the top Dialog. False when nothing was open. */
-  closeTopLayer: () => boolean;
-  /** Only a Dialog counts. A menu and the Image Viewer do not. */
-  hasOpenDialog: () => boolean;
-}): Editor;
-```
+Signatures: [`editor/createEditor.ts`](../apps/web/src/editor/createEditor.ts).
 
 **Start.** `createEditor` loads the Photos, then the Project. It changes the Project, commits, and resizes, in this order. With no saved Project it only commits. Both start the Autosave, as before. So a user who changed something before the load ended can still undo to it.
 
@@ -886,12 +242,7 @@ export function createEditor(options: {
 
 ### testing
 
-```ts
-// testing/testHook.ts
-import type { Editor } from '../editor/createEditor';
-/** Adds window.__inlay, only when the address has ?test. Not for app code. */
-export function installTestHook(editor: Editor): void;
-```
+Signatures: [`testing/testHook.ts`](../apps/web/src/testing/testHook.ts).
 
 It gives the parity tests the state and the Cell rects, in glossary names. The `new` test adapter reads it. Its type is `TestHook` in [tests/parity/harness/app-adapter.ts](../tests/parity/harness/app-adapter.ts).
 
@@ -930,33 +281,7 @@ It must not listen to `project`. During a Margin change it would draw before the
 
 The Ruler and the Number Pad take plain props. They know nothing about Margin or Zoom:
 
-```ts
-// ui/Ruler.tsx, props only
-export interface RulerProps {
-  name: string;
-  value: number;
-  minValue: number;
-  maxValue: number;
-  stepValue: number;
-  defaultValue: number;
-  /** null: the needle does not stop anywhere. */
-  detentValue: number | null;
-  labelledValues: readonly number[];
-  /** null: the Ruler picks a width for its range. */
-  cssPxPerValue: number | null;
-  formatValue: (value: number) => string;
-  /** For the plus and minus buttons and the Number Pad, which show another unit such as mm. */
-  typedInput: {
-    unitLabel: string;
-    decimalCount: number;
-    buttonStep: number;
-    toTyped: (value: number) => number;
-    fromTyped: (typedValue: number) => number;
-  };
-  onChange: (value: number) => void;
-  onCommit: () => void;
-}
-```
+Its props, `RulerProps`: [`ui/Ruler.tsx`](../apps/web/src/ui/Ruler.tsx).
 
 The UI gets the `Editor` object from `useEditor()` and the state from `useEditorState()`.
 
@@ -998,28 +323,7 @@ Rules for the four parts:
 
 The old CSS variables become Tailwind 4 theme tokens. A plain variable on `:root` holds both colors with `light-dark()`. `@theme inline` makes the utility classes from it, as the docs of [Tailwind](https://tailwindcss.com/docs/theme#referencing-other-variables) and [shadcn/ui](https://ui.shadcn.com/docs/theming#adding-new-tokens) show.
 
-```css
-/* styles.css, start of the file */
-@import 'tailwindcss';
-
-:root {
-  /* light-dark() reads this. The browser follows the system. */
-  color-scheme: light dark;
-  --surface: light-dark(#ece6db, #161513);
-  --surface-raised: light-dark(#f8f4ed, #22201d);
-  /* ... */
-}
-@theme {
-  --color-*: initial; /* No Tailwind color can slip in. */
-  --breakpoint-*: initial;
-  --breakpoint-wide: 1024px;
-}
-@theme inline {
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  /* ... */
-}
-```
+The tokens are in [`styles.css`](../apps/web/src/styles.css).
 
 | Old variable | Light, dark | New variable | Class |
 |---|---|---|---|
