@@ -150,7 +150,7 @@ An unknown value means `4x6in`, as before.
 | `EDG` | `EDGE_FIELDS` | - | Four fields of the Edge Allowance dialog |
 | `MAXS` | `MAX_SHEET_COUNT` | count: 24 | |
 | `MAXPX` | `MAX_PHOTO_SIDE_PHOTO_PX` | photo pixel: 3000 | |
-| `MMSTEP` | `FRAME_RULER_STEP_PERCENT` | sheet percent | 0.1 mm on 4×6 only. A known bug: it stays the same for other papers |
+| `MMSTEP` | `getFrameRulerStepPercent` | sheet percent | 0.1 mm. In the old app it is right on 4×6 portrait only, so the buttons stick on other papers |
 | `MMIO` | `mmTypedInput` | mm | Ruler input in mm |
 | `mmMarks` | `labelledMmToPercent` | mm to sheet percent | Labelled marks |
 | `CC24` | `REFERENCE_COLORS` | - | 24 colors on the Color Test Sheet |
