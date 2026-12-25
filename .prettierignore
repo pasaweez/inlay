@@ -1,0 +1,15 @@
+# The old app must stay byte-identical until the switch.
+index.html
+README.md
+LICENSE
+scratch/
+specs/
+# Docs are written by hand, and spikes are kept as they were run.
+docs/
+spikes/
+pnpm-lock.yaml
+tests/parity/cdn-cache/
+tests/parity/browsers/
+tests/parity/browser-home/
+tests/parity/test-results/
+tests/parity/playwright-report/

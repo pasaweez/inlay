@@ -3,3 +3,9 @@
 .claude/settings.local.json
 CLAUDE.local.md
 scratch/
+node_modules/
+tests/parity/cdn-cache/
+tests/parity/browsers/
+tests/parity/browser-home/
+tests/parity/test-results/
+tests/parity/playwright-report/

@@ -860,6 +860,8 @@ export interface Editor {
   resizeStage(): void;
   /** Size of the preview canvas. 0 × 0 before attachStage(). */
   getCanvasSize(): SizeCanvasPx;
+  /** How many Guides the gesture on the canvas shows now. For the test hook. */
+  getSnapGuideCount(): number;
   /** Asks for a new draw of the Preview. */
   requestDraw(): void;
   startCrossfade(durationMs: number): void;
@@ -891,7 +893,19 @@ import type { Editor } from '../editor/createEditor';
 export function installTestHook(editor: Editor): void;
 ```
 
-It gives the parity tests the state, the Cell rects, and the exported file, in glossary names. The `new` test adapter reads it.
+It gives the parity tests the state and the Cell rects, in glossary names. The `new` test adapter reads it. Its type is `TestHook` in [tests/parity/harness/app-adapter.ts](../tests/parity/harness/app-adapter.ts).
+
+| `TestHook` method | From |
+|---|---|
+| `isReady` | `store.getState().commitCount > 0` |
+| `isBusy` | the Photos that still load |
+| `hasUnsavedChanges` | the Project in the store against the Project in storage |
+| `readProject`, `readSelectedCellIndex` | `store.getState()` |
+| `readPhotos` | `photoLibrary` |
+| `readSnapGuideCount` | `getSnapGuideCount()` |
+| `readCellRectsCssPx` | `getCellRects()`, `getCanvasSize()`, and the canvas element |
+
+The tests read the Toast and the progress chip from the page, not from the hook. So both have `role="status"`, no other shown element has that role, and the Toast is the last one.
 
 ## Lane d: UI
 
@@ -974,6 +988,7 @@ Rules for the four parts:
 - **Never add the shadcn part called `Sheet`.** It is a panel at the edge of the window and [extends the Dialog](https://ui.shadcn.com/docs/components/sheet). Here a Sheet is what becomes one exported image. If we ever need it, its name is `SidePanel`.
 - **Escape:** see `keyboardShortcuts`. The app closes the part through its `open` value.
 - **Menu:** it opens on click, not on press. So stop the `onPointerDown` of the trigger and set `open` from the click. "New project" shows a second menu in the same place: change the items and keep the menu open.
+- **The Toast has `aria-live="polite"`.** An open Dialog puts `aria-hidden` on all outside it, except elements with `aria-live`. Without it, a screen reader misses a Toast that shows while a Dialog is open.
 - **Toast above a Dialog:** an open Dialog turns off taps outside it. The Toast needs `pointer-events: auto`, and `onPointerDownOutside` of the Dialog must ignore a tap on the Toast. Or "Undo" after deleting a Template cannot work.
 - **Focus when a Dialog opens:** move it to the Dialog itself, with no outline. The Radix default is the first control, and that can show a focus ring that the old app did not show.
 - Focus inside a Dialog and arrow keys in a menu are new. They go on the list of known differences.

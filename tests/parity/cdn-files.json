@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/400.css",
+    "sha256": "cad813a5dd19816dc3820fdc4df0dbc3f8593cb01a73bee65011be31ce3ef2a3"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/500.css",
+    "sha256": "69bad692ce02c0944cd9cd166bd40812b85fbccd5ac49f79d2c9fa94b69caf96"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/400.css",
+    "sha256": "95d45e2baa11f3aa6b1578e6d52d8e3ac0abfd5e261e85ae8af6a610ae042831"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/500.css",
+    "sha256": "d472b8fc76e789df02601e43d1ddd1f7bbd40f3259389b6409ca8152cdf2ffd9"
+  },
+  {
+    "url": "https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js",
+    "sha256": "1b22c6c04a1c69b75a41c64c7ea992657e8f628dabd6324984ffc61c3761a56a"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+    "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/files/geist-sans-latin-400-normal.woff2",
+    "sha256": "e6ef6abb39c762ed2259cc814e6f16888c540cd84835962227b56ab2354f27f1"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/files/geist-sans-latin-500-normal.woff2",
+    "sha256": "40073e90816315c92e4f4381bd50b6fdc950b22b0dd010a4179046cf588d4f12"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-cyrillic-ext-400-normal.woff2",
+    "sha256": "dec44d96de70c3a067ccf37cdf517bc760572a4c68b3905bd16858be7e7ea851"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-cyrillic-400-normal.woff2",
+    "sha256": "8bc4f83933a03c2059827a0228c3147ec4bee885c4ea0c363255dac2a782bac4"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-vietnamese-400-normal.woff2",
+    "sha256": "e71e12f43660badb5a56f4b8e36448df5ca275bc068228c64b9386ccab01d19d"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-latin-ext-400-normal.woff2",
+    "sha256": "91e8ae155e1cd949e9b03f82cfa0bfb04ce6bbcf149e807de9385d58c5dfc6ce"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-latin-400-normal.woff2",
+    "sha256": "3c5a451f9ec27a354b0c2bcca636c6ec17a651281aabf29f8427e210a1d31e85"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-cyrillic-ext-500-normal.woff2",
+    "sha256": "1467a3f89b67c6d18734f9cca98fcb23b3634183650120126540877ec0f5b59c"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-cyrillic-500-normal.woff2",
+    "sha256": "ff9257f12cc3f321f9f50fc51283d5cd68c545e8781d4123dcb88e5954136b80"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-vietnamese-500-normal.woff2",
+    "sha256": "302d9f9ecf61df6917af469dee7f1e57e5833f0cf8802bcd506731d5abf5a1ca"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-latin-ext-500-normal.woff2",
+    "sha256": "c8bfbf1336ac25c5bc4fdc21baeae8c3e7be14b27cc53c796ccd3009bd9b2c20"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/files/ibm-plex-mono-latin-500-normal.woff2",
+    "sha256": "756026ff72eb76fd971ac4b7504cec55eef62109d2684c2cad8da32170b80b37"
+  }
+]
