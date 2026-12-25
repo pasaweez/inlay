@@ -1,8 +1,8 @@
 # Inlay
 
-Put every photo exactly where you want it, then print it at 4×6.
+Put each photo where you want it on the sheet, then print it at 4×6.
 
-A free photo collage app for the browser. No account, no watermark, no ads. Your photos stay on your device.
+Inlay is a free photo collage app that runs in the browser. It needs no account and adds no watermark or ads. It never uploads your photos.
 
 **[Open Inlay](https://inlay.helix-code-labs.com)**
 
@@ -15,14 +15,14 @@ A free photo collage app for the browser. No account, no watermark, no ads. Your
 
 ## What you can do
 
-- **Place each photo.** Drag, zoom, turn, and flip. Guide lines show the center and the edges.
-- **Set the frame in millimeters.** Margin, spacing, and corners have rulers.
-- **Choose the paper.** 4×6, 5×7, 6×8, 8×10, and 6×6 inch, A4, and a 9:16 story.
-- **Plan for borderless print on 4×6.** Print the test sheet and measure what your printer cuts off. Inlay then keeps your margins even.
-- **Adjust the light and color** of all photos together.
-- **Save** a JPG or PNG, or all sheets as a ZIP.
+- **Place each photo.** Drag, zoom, turn, or flip it. Guide lines appear when it reaches the center or an edge.
+- **Set the frame in millimeters.** Drag a ruler for the margin, the spacing, or the corners, or type the number.
+- **Choose the paper.** Inlay has 4×6, 5×7, 6×8, 8×10, and 6×6 inch, A4, and a 9:16 story.
+- **Plan for borderless print on 4×6.** Print the test sheet, measure what your printer cuts off, and enter it. Inlay then shrinks the sheet to fit, so your margins stay even.
+- **Adjust light and color.** One setting changes all photos together.
+- **Save the result.** Download a sheet as JPG or PNG, or all sheets as a ZIP.
 
-It works on phones and computers, in light and dark mode.
+Inlay works on phones and computers, and follows the light or dark mode of your device. This clip shows it on a phone.
 
 <p align="center">
   <img src="docs/showcase/place-photos.gif" width="300" alt="On a phone: choose another layout, make the space between the photos wider and smaller in millimeters, then drag a photo until a guide line shows that it is in the center.">
@@ -30,9 +30,9 @@ It works on phones and computers, in light and dark mode.
 
 ## Known problems
 
-- The margin − and + buttons are wrong on sheets that are not 4×6.
-- The Photos tab cannot select a slot.
-- It does not work offline yet. It needs a manifest, app icons, and a service worker.
+- The margin − and + buttons can get stuck on paper larger than 5×7. Drag the ruler instead.
+- You cannot select a slot in the Photos tab.
+- Inlay does not work offline. It still needs a manifest, app icons, and a service worker.
 
 ## Run it
 
@@ -47,7 +47,7 @@ pnpm --filter @inlay/web dev
 
 | Path | What |
 |---|---|
-| `apps/web/` | The app: React, TypeScript, Tailwind |
+| `apps/web/` | The app, in React, TypeScript, and Tailwind |
 | `tests/parity/` | Tests that compare the new app with the old one |
 | `docs/showcase/` | The pictures on this page, and where the photos come from |
 | `index.html` | The old app (v5.9) in one file |
