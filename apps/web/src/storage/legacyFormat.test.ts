@@ -54,6 +54,11 @@ describe('Sheet Style', () => {
     expect(readStyleWithNewCode({ m: 7 })).toMatchObject({ m: {} });
   });
 
+  // Text is needed by the Frame tab. The old app drew a number as no color.
+  it.each([5, null, {}])('takes white for the Background %j', (bg) => {
+    expect(readSavedSheetStyle({ bg }).backgroundColor).toBe('#ffffff');
+  });
+
   it('puts each old field under its new name', () => {
     expect(
       readSavedSheetStyle({

@@ -380,6 +380,11 @@ async function loadSavedWork(loading: Loading): Promise<void> {
     loading.allowSaving();
   } catch {
     // A read error. The app works, but it saves nothing over what it could not read.
+    // The user must know that, or a whole session of work is lost in silence.
+    loading.showToast(
+      "Couldn't open your saved work. Changes now aren't saved.",
+      { label: 'Reload', run: () => location.reload() },
+    );
   }
   // The order is part of the behavior: change, commit, resize.
   store.commitChange();

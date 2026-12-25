@@ -57,12 +57,12 @@ function runInStore<T>(
   });
 }
 
-/** A read error ends the list early. The Photos read so far are still good. */
+/** A read error rejects. A short list would empty the Cells of the missing Photos, and that would be saved. */
 function readAllRecords(
   database: IDBDatabase,
   storeName: string,
 ): Promise<[string, unknown][]> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const records: [string, unknown][] = [];
     const request = database
       .transaction(storeName)
@@ -74,7 +74,7 @@ function readAllRecords(
       records.push([cursor.key as string, cursor.value]);
       cursor.continue();
     };
-    request.onerror = () => resolve(records);
+    request.onerror = () => reject(request.error ?? new Error('Not read'));
   });
 }
 

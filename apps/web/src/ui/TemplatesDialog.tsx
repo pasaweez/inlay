@@ -8,6 +8,7 @@ import {
   getTemplateMenuItems,
 } from './menuItems.ts';
 import { closeDialog, openMenu } from './openLayers.ts';
+import { moveInputToRect } from './photoPicker.ts';
 import { Button } from './shadcn/button.tsx';
 import { Input } from './shadcn/input.tsx';
 import { TemplateRow } from './TemplateRow.tsx';
@@ -126,6 +127,7 @@ function TransferButtons({ onImported }: { onImported: () => void }) {
         onClick={() => {
           const input = inputRef.current!;
           input.value = '';
+          moveInputToRect(input);
           input.click();
         }}
       >

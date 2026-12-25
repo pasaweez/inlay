@@ -67,7 +67,6 @@ export function readSavedSheetStyle(saved: unknown): SheetStyle {
           l: oneMarginPercent,
         },
   );
-  // The Background is not checked, as before. A check of imported colors belongs here.
   return {
     paperSizeId: readSavedPaperSizeId(style.size),
     isLandscape: Boolean(style.land),
@@ -79,7 +78,11 @@ export function readSavedSheetStyle(saved: unknown): SheetStyle {
     },
     spacingPercent: style.gap as number,
     cornerRadiusPercent: style.radius as number,
-    backgroundColor: style.bg as string,
+    // A Template file can hold anything here. A value that is not text would stop the whole app.
+    backgroundColor:
+      typeof style.bg === 'string'
+        ? style.bg
+        : NEW_PROJECT_SHEET_STYLE.backgroundColor,
     defaultFitMode: readFitMode(style.fit),
     isBorderlessPrint: Boolean(style.bl),
   };

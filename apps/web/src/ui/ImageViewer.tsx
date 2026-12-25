@@ -93,9 +93,10 @@ export function ImageViewer() {
   if (!content) return null;
   let countText = '';
   if (content.kind === 'sheets' && content.sheets.length > 1) {
+    // By id, because an export can put a clamped copy of the Sheet in the Project.
+    const { id } = content.sheets[content.index];
     const sheetNumber =
-      store.getState().project.sheets.indexOf(content.sheets[content.index]) +
-      1;
+      store.getState().project.sheets.findIndex((sheet) => sheet.id === id) + 1;
     countText = `Sheet ${sheetNumber} · ${content.index + 1} of ${content.sheets.length}`;
   }
   return (

@@ -1,7 +1,7 @@
 // "All sheets": share all, save one by one, or download a ZIP.
 import { Check, Download, FileArchive, Images, Maximize2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { Sheet } from '../domain/types.ts';
+import type { Project, Sheet } from '../domain/types.ts';
 import { useEditor, useEditorState } from '../editor/useEditor.ts';
 import type { ExportSettings } from '../export/exportSheet.ts';
 import {
@@ -19,16 +19,13 @@ import { showToast } from './Toast.tsx';
 function useFilesToShare(
   sheets: readonly Sheet[],
   { size, format }: ExportSettings,
-  revision: string,
-  isNeeded: boolean,
+  project: Project,
+  edgeSaveCount: number,
 ) {
   const { getExportedFile } = useEditor();
   const [label, setLabel] = useState('Preparing');
   const [files, setFiles] = useState<readonly File[] | null>(null);
-  const [run, setRun] = useState(0);
-  const sheetIds = sheets.map((sheet) => sheet.id).join();
   useEffect(() => {
-    if (!isNeeded) return;
     let isStale = false;
     setFiles(null);
     const prepare = async () => {
@@ -54,22 +51,29 @@ function useFilesToShare(
     return () => {
       isStale = true;
     };
-    // `revision` stands for everything that changes the pixels.
-  }, [sheetIds, size.widthCanvasPx, format, revision, isNeeded, run]);
-  return { label, files, prepareAgain: () => setRun((count) => count + 1) };
+    // The Project, because Undo works while this Dialog is open. Files that are still right are kept.
+  }, [project, size.widthCanvasPx, format, edgeSaveCount]);
+  return { label, files };
 }
 
 function ShareAllButton({
   sheets,
   settings,
-  revision,
+  project,
+  edgeSaveCount,
 }: {
   sheets: readonly Sheet[];
   settings: ExportSettings;
-  revision: string;
+  project: Project;
+  edgeSaveCount: number;
 }) {
   const [isHidden, setIsHidden] = useState(false);
-  const { label, files } = useFilesToShare(sheets, settings, revision, true);
+  const { label, files } = useFilesToShare(
+    sheets,
+    settings,
+    project,
+    edgeSaveCount,
+  );
   if (isHidden) return null;
   return (
     <Button
@@ -181,9 +185,9 @@ export function ExportSheetList({
   edgeSaveCount: number;
 }) {
   const editor = useEditor();
-  const { sheetStyle } = useEditorState((state) => state.project);
+  const project = useEditorState((state) => state.project);
   const [isZipping, setIsZipping] = useState(false);
-  const revision = `${sheetStyle.isBorderlessPrint} ${edgeSaveCount}`;
+  const revision = `${project.sheetStyle.isBorderlessPrint} ${edgeSaveCount}`;
   const zip = async () => {
     setIsZipping(true);
     try {
@@ -198,7 +202,8 @@ export function ExportSheetList({
         <ShareAllButton
           sheets={sheets}
           settings={settings}
-          revision={revision}
+          project={project}
+          edgeSaveCount={edgeSaveCount}
         />
       )}
       <div className="mt-3">
