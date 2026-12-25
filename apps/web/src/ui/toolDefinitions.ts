@@ -157,8 +157,9 @@ export const EDGE_FIELDS: readonly {
   { side: 'right', name: 'Right' },
 ];
 
-// 0.1 mm on 4×6. The old app keeps this step for every paper.
-export const FRAME_RULER_STEP_PERCENT = mmToSheetPercent(0.1, 101.6);
+// The old app keeps the 4×6 step for every paper, so its buttons stick on the others.
+export const getFrameRulerStepPercent = (paperWidthMm: number) =>
+  mmToSheetPercent(0.1, paperWidthMm);
 
 export const labelledMmToPercent = (
   valuesMm: readonly number[],

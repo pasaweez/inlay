@@ -11,7 +11,7 @@ import { useSelectionHighlight } from './SelectionHighlight.tsx';
 import { SubRow, SubText, TOOL_ROW_CLASS } from './SubRow.tsx';
 import {
   BACKGROUND_SWATCHES,
-  FRAME_RULER_STEP_PERCENT,
+  getFrameRulerStepPercent,
   getMarginSides,
   labelledMmToPercent,
   MARGIN_SIDES,
@@ -55,7 +55,7 @@ function FrameRuler({
       value={value}
       minValue={0}
       maxValue={maxValue}
-      stepValue={FRAME_RULER_STEP_PERCENT}
+      stepValue={getFrameRulerStepPercent(paperWidthMm)}
       defaultValue={defaultValue}
       detentValue={null}
       labelledValues={labelledMmToPercent(labelledMm, paperWidthMm)}

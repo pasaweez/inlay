@@ -30,7 +30,6 @@ Inlay works on phones and computers, and follows the light or dark mode of your 
 
 ## Known problems
 
-- The margin − and + buttons can get stuck on paper larger than 5×7. Drag the ruler instead.
 - You cannot select a slot in the Photos tab.
 - Inlay does not work offline. It still needs a manifest, app icons, and a service worker.
 

@@ -61,7 +61,8 @@ export function getNudgedValue(
   { toTyped, fromTyped, buttonStep }: RulerProps['typedInput'],
 ): number {
   const typed = toTyped(value);
-  const rest = 1e-6;
+  // More than the rounding in getSteppedValue, or a press gives the same value again.
+  const rest = 1e-4;
   const next =
     direction > 0
       ? Math.floor(typed / buttonStep + rest) * buttonStep + buttonStep
