@@ -39,8 +39,8 @@ function differenceImage(
 }
 
 /**
- * Chromium blends the soft edges of the top bar on a phone 1 or 2 levels of 255 differently in the new
- * page. Nobody can see that. Only for screenshots: exported pictures must be equal.
+ * Chromium blends the edges of the letters in the top bar on a phone 1 or 2 levels of 255 differently in
+ * the new page. Nobody can see that. Only for screenshots: exported pictures must be equal.
  */
 export const SCREENSHOT_ALLOWED_LEVELS = 2;
 
