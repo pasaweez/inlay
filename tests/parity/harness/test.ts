@@ -19,6 +19,7 @@ export interface OpenOptions {
   viewport?: { width: number; height: number };
   colorScheme?: 'light' | 'dark';
   hasTouch?: boolean;
+  deviceScaleFactor?: number;
   /** Tests run with reduced motion unless the animation is part of what they check. */
   motion?: 'reduce' | 'no-preference';
   /** Only for a bug test whose bug makes the page throw. */
@@ -46,6 +47,7 @@ async function openInlay(
     viewport: options.viewport ?? DESKTOP,
     colorScheme: options.colorScheme ?? 'light',
     hasTouch: options.hasTouch ?? false,
+    deviceScaleFactor: options.deviceScaleFactor ?? 1,
     reducedMotion: options.motion ?? 'reduce',
     timezoneId: 'UTC',
     locale: 'en-US',

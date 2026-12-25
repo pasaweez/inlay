@@ -94,6 +94,8 @@ fails the test. An entry without `comparison` expects the whole test to fail. Th
   The canvas animations, the fling of the ruler, and the loading shimmer are not compared.
 - Color text edges (LCD text). Chromium runs with grey edges. On Linux it picked color edges for the
   title of the new app on a phone-size screen, and grey ones in the old app.
+- The pixels of a sharp screen (2x). One test checks where the menu opens there. A run by hand on 2026-12-25
+  found only edges of buttons that were up to 19 of 255 levels off.
 - What a screen reader says, and keyboard focus order.
 - Press and focus styles, and hover on a control that another element covers.
 - The long-press menu of a phone.
