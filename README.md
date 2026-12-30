@@ -7,8 +7,10 @@ Inlay is a free photo collage app that runs in the browser. It needs no account 
 **[Open Inlay](https://inlay.helix-code-labs.com)**
 
 <p align="center">
-  <a href="https://inlay.helix-code-labs.com"><img src="docs/showcase/place-photos.gif" width="300" alt="On a phone: choose another layout, make the space between the photos wider and smaller in millimeters, then drag a photo until a guide line shows that it is in the center."></a>
+  <a href="https://inlay.helix-code-labs.com"><img src="docs/showcase/print-a-sheet.gif" width="300" alt="Four loose photos from a trip move onto one sheet in Inlay on a phone. The user drags one photo, taps Export, and saves the file. The sheet comes out of a printer and ends as a 4 by 6 inch print."></a>
 </p>
+
+The steps in the app are real. The printer is a drawing, and the sheet that comes out is the file that Inlay saved.
 
 ## What you can do
 

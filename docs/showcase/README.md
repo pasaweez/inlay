@@ -8,7 +8,7 @@ pnpm install-browsers
 node scripts/record-showcase.ts
 ```
 
-The script needs `ffmpeg` and opens the live app. To record a local one, add its address, such as `node scripts/record-showcase.ts http://127.0.0.1:4173/`.
+The script needs `ffmpeg` and opens the live app. It records the steps in the app, then `print-story.html` adds the captions, the loose photos, and the printer. To record a local one, add its address, such as `node scripts/record-showcase.ts http://127.0.0.1:4173/`.
 
 ## Photos
 

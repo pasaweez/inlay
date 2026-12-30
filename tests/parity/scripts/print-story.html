@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- The story of the README clip. record-showcase.ts opens it, calls prepare(), then render() for each frame. -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Print story</title>
+  <style>
+    body {
+      margin: 0;
+      width: 390px;
+      height: 784px;
+      overflow: hidden;
+      position: relative;
+      background: #e6dfd1;
+      color: #1c1915;
+      font-family: system-ui, sans-serif;
+    }
+    body > *,
+    #photos img,
+    #print img,
+    #print span {
+      position: absolute;
+    }
+    #caption {
+      inset: 0 0 auto;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      padding: 0 24px;
+      box-sizing: border-box;
+      text-align: center;
+      text-wrap: balance;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      background: #e6dfd1;
+      z-index: 5;
+    }
+    #app {
+      left: 0;
+      top: 84px;
+      width: 390px;
+      height: 700px;
+    }
+    #photos img {
+      object-fit: cover;
+    }
+    #slot {
+      left: 0;
+      top: 214px;
+      width: 390px;
+      height: 570px;
+      overflow: hidden;
+    }
+    #slot.open {
+      overflow: visible;
+    }
+    #print {
+      position: absolute;
+      left: 85px;
+      top: 0;
+      width: 220px;
+      height: 330px;
+    }
+    #print img {
+      width: 100%;
+      height: 100%;
+      box-shadow:
+        0 1px 2px #0004,
+        0 14px 30px -10px #0008;
+    }
+    #print span {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #printer {
+      left: 35px;
+      top: 104px;
+      width: 320px;
+      height: 116px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(#3a3631, #24211d);
+      z-index: 2;
+    }
+    #printer::before {
+      content: '';
+      position: absolute;
+      inset: auto 34px 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: #0d0c0a;
+    }
+    #printer::after {
+      content: '';
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #7fd08a;
+    }
+  </style>
+  <img id="app" alt="" />
+  <div id="photos"></div>
+  <div id="slot">
+    <div id="print">
+      <img alt="" />
+      <span style="left: 0; right: 0; bottom: -24px; text-align: center"
+        >4 in</span
+      >
+      <span style="left: calc(100% + 10px); top: 50%">6 in</span>
+    </div>
+  </div>
+  <div id="printer"></div>
+  <div id="caption"></div>
+  <script>
+    const find = (selector) => document.querySelector(selector);
+    const ease = (t) =>
+      (1 - Math.cos(Math.PI * Math.min(Math.max(t, 0), 1))) / 2;
+    const mix = (from, to, t) => from + (to - from) * t;
+    // Center x, center y, width, height, and turn of each loose photo.
+    const LOOSE = [
+      [128, 220, 210, 140, -7],
+      [262, 350, 210, 140, 6],
+      [130, 500, 210, 140, 4],
+      [258, 640, 210, 140, -5],
+    ];
+    const LOOSE_END = 1.7;
+    const APP_START = 2.6;
+    let story;
+
+    /** Loads everything first, so that no frame is empty. Returns the length in seconds. */
+    async function prepare(input) {
+      const load = async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
+      };
+      story = input;
+      story.images = await Promise.all(
+        input.frames.map(({ file }) => load(file)),
+      );
+      find('#photos').append(...(await Promise.all(input.photos.map(load))));
+      find('#print img').src = input.print;
+      await find('#print img').decode();
+      story.printStart = APP_START + input.endSeconds;
+      return story.printStart + 7.2;
+    }
+
+    function getCaption(t) {
+      if (t < LOOSE_END) return 'Four photos from one trip';
+      if (t < APP_START + story.dragSeconds) return 'Put them on one sheet';
+      if (t < APP_START + story.exportSeconds)
+        return 'Move a photo until it looks right';
+      if (t < story.printStart) return 'Save the sheet';
+      if (t < story.printStart + 3.2) return 'Print it on 4×6 paper';
+      return 'A print to frame, or to give away';
+    }
+
+    function renderPhotos(t) {
+      const move = ease((t - LOOSE_END) / 0.8);
+      const { x, y, width, height } = story.sheet;
+      const margin = width * (3.6 / 101.6);
+      const spacing = width * (1.5 / 101.6);
+      const cellWidth = (width - 2 * margin - spacing) / 2;
+      const cellHeight = (height - 2 * margin - spacing) / 2;
+      [...find('#photos').children].forEach((photo, index) => {
+        const loose = LOOSE[index];
+        const cell = [
+          x + margin + (index % 2) * (cellWidth + spacing) + cellWidth / 2,
+          84 +
+            y +
+            margin +
+            Math.floor(index / 2) * (cellHeight + spacing) +
+            cellHeight / 2,
+          cellWidth,
+          cellHeight,
+          0,
+        ];
+        const [cx, cy, w, h, turn] = loose.map((from, i) =>
+          mix(from, cell[i], move),
+        );
+        photo.style.cssText = `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;transform:rotate(${turn}deg);box-shadow:0 8px 20px -6px rgba(0,0,0,${0.45 * (1 - move)});border:solid #fff;border-width:${5 * (1 - move)}px;box-sizing:border-box`;
+      });
+      find('#photos').hidden = t >= APP_START;
+    }
+
+    function renderApp(t) {
+      const seconds = Math.max(t - APP_START, 0);
+      const index = story.frames.findLastIndex(
+        ({ atSeconds }) => atSeconds <= seconds,
+      );
+      find('#app').src = story.images[Math.max(index, 0)].src;
+      find('#app').style.opacity =
+        t < APP_START
+          ? ease((t - LOOSE_END - 0.3) / 0.5)
+          : 1 - ease((t - story.printStart) / 0.3);
+    }
+
+    function renderPrint(t) {
+      const seconds = t - story.printStart;
+      const out = Math.min(Math.max((seconds - 0.6) / 2, 0), 1);
+      const lift = ease((seconds - 2.8) / 0.7);
+      find('#slot').hidden = find('#printer').hidden = seconds < 0;
+      find('#slot').classList.toggle('open', lift > 0);
+      find('#printer').style.opacity = ease(seconds / 0.3);
+      find('#printer').style.transform = `translateY(${-330 * lift}px)`;
+      find('#print').style.transform =
+        `translate(${-10 * lift}px,${mix(-334, 0, out) + 42 * lift}px) scale(${mix(1, 1.25, lift)}) rotate(${-2.5 * lift}deg)`;
+      for (const label of document.querySelectorAll('#print span'))
+        label.style.opacity = ease((seconds - 3.5) / 0.3);
+    }
+
+    async function render(t) {
+      find('#caption').textContent = getCaption(t);
+      renderPhotos(t);
+      renderApp(t);
+      renderPrint(t);
+      await find('#app').decode();
+    }
+  </script>
+</html>
