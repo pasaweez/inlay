@@ -6,12 +6,9 @@ Inlay is a free photo collage app that runs in the browser. It needs no account 
 
 **[Open Inlay](https://inlay.helix-code-labs.com)**
 
-<a href="https://inlay.helix-code-labs.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/editor-dark.jpg">
-    <img src="docs/showcase/editor-light.jpg" alt="Inlay with a finished sheet of four landscape photos on the left, and the list of layouts on the right.">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://inlay.helix-code-labs.com"><img src="docs/showcase/place-photos.gif" width="300" alt="On a phone: choose another layout, make the space between the photos wider and smaller in millimeters, then drag a photo until a guide line shows that it is in the center."></a>
+</p>
 
 ## What you can do
 
@@ -22,11 +19,14 @@ Inlay is a free photo collage app that runs in the browser. It needs no account 
 - **Adjust light and color.** One setting changes all photos together.
 - **Save the result.** Download a sheet as JPG or PNG, or all sheets as a ZIP.
 
-Inlay works on phones and computers, and follows the light or dark mode of your device. This clip shows it on a phone.
+Inlay works on phones and computers, and follows the light or dark mode of your device. The clip above shows it on a phone. This is the same app on a computer.
 
-<p align="center">
-  <img src="docs/showcase/place-photos.gif" width="300" alt="On a phone: choose another layout, make the space between the photos wider and smaller in millimeters, then drag a photo until a guide line shows that it is in the center.">
-</p>
+<a href="https://inlay.helix-code-labs.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/editor-dark.jpg">
+    <img src="docs/showcase/editor-light.jpg" alt="Inlay with a finished sheet of four landscape photos on the left, and the list of layouts on the right.">
+  </picture>
+</a>
 
 ## Known problems
 
